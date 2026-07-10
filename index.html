@@ -2,15 +2,9 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
-  >
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#f6c9ed">
-
-  <title>Emilia & Polly – Unser Traumhaus</title>
+  <title>Emilia, Mama & Polly – Unser Traumhaus</title>
 
   <style>
     :root {
@@ -24,7 +18,6 @@
       --gruen-dunkel: #5d9a55;
       --blau: #bceaff;
       --gelb: #ffd965;
-      --rot: #ef6969;
       --text: #5e3d69;
       --schatten: 0 10px 25px rgba(89, 51, 105, 0.18);
     }
@@ -43,12 +36,7 @@
       margin: 0;
       min-height: 100vh;
       min-height: 100dvh;
-      font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Arial,
-        sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
       color: var(--text);
       background:
         radial-gradient(circle at 15% 10%, #fff0fa, transparent 28%),
@@ -68,10 +56,6 @@
       transform: scale(0.97);
     }
 
-    .versteckt {
-      display: none !important;
-    }
-
     .seite {
       display: none;
       min-height: 100vh;
@@ -86,48 +70,39 @@
       display: block;
     }
 
-    #startseite {
+    #startseite.aktiv {
+      display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    #startseite.aktiv {
-      display: flex;
-    }
-
     .startkarte {
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
       padding: 36px 22px;
       text-align: center;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       border: 5px solid rgba(255, 255, 255, 0.9);
       border-radius: 34px;
       box-shadow: var(--schatten);
     }
 
     .start-figuren {
-      font-size: clamp(62px, 18vw, 90px);
+      font-size: clamp(58px, 16vw, 86px);
       line-height: 1.2;
       margin-bottom: 12px;
       animation: schweben 2.8s ease-in-out infinite;
     }
 
     @keyframes schweben {
-      0%,
-      100% {
-        transform: translateY(0);
-      }
-
-      50% {
-        transform: translateY(-8px);
-      }
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
     }
 
     .startkarte h1 {
       margin: 0;
       color: var(--lila);
-      font-size: clamp(34px, 9vw, 47px);
+      font-size: clamp(31px, 8vw, 44px);
     }
 
     .startkarte h2 {
@@ -138,7 +113,7 @@
 
     .startkarte p {
       margin: 0 auto 26px;
-      max-width: 360px;
+      max-width: 380px;
       font-size: 18px;
       line-height: 1.5;
     }
@@ -162,7 +137,7 @@
 
     .app-bereich {
       width: 100%;
-      max-width: 680px;
+      max-width: 700px;
       margin: 0 auto;
     }
 
@@ -176,7 +151,7 @@
       gap: 12px;
       margin-bottom: 15px;
       padding: 13px 16px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       border: 3px solid rgba(255, 255, 255, 0.8);
       border-radius: 24px;
       box-shadow: var(--schatten);
@@ -217,10 +192,10 @@
 
     .waehrung {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       font-weight: 800;
       white-space: nowrap;
-      font-size: 17px;
+      font-size: 16px;
     }
 
     .anzeige-chip {
@@ -244,32 +219,29 @@
       display: block;
     }
 
-    .karte {
-      padding: 18px;
-      background: rgba(255, 255, 255, 0.94);
-      border-radius: 28px;
-      box-shadow: var(--schatten);
-    }
-
-    .weltkarte {
-      min-height: 700px;
-      padding: 20px;
+    .weltkarte,
+    .haus-aussen,
+    .wohnzimmer,
+    .polly-bereich,
+    .mama-bereich,
+    .laden,
+    .garten,
+    .park {
       border: 5px solid white;
       border-radius: 34px;
-      background:
-        linear-gradient(
-          to bottom,
-          var(--blau) 0%,
-          var(--blau) 34%,
-          var(--gruen) 34%,
-          var(--gruen) 100%
-        );
       box-shadow: var(--schatten);
       overflow: hidden;
     }
 
+    .weltkarte {
+      min-height: 720px;
+      padding: 20px;
+      background:
+        linear-gradient(to bottom, var(--blau) 0%, var(--blau) 34%, var(--gruen) 34%, var(--gruen) 100%);
+    }
+
     .himmel {
-      min-height: 190px;
+      min-height: 210px;
       text-align: center;
     }
 
@@ -281,9 +253,7 @@
     }
 
     @keyframes drehen {
-      to {
-        transform: rotate(360deg);
-      }
+      to { transform: rotate(360deg); }
     }
 
     .wolken {
@@ -294,14 +264,14 @@
     }
 
     .welt-figuren {
-      margin-top: 25px;
-      font-size: 66px;
+      margin-top: 22px;
+      font-size: 61px;
     }
 
     .willkommensschild {
       margin: 4px auto 18px;
       padding: 13px;
-      max-width: 570px;
+      max-width: 590px;
       text-align: center;
       font-size: 19px;
       font-weight: 800;
@@ -320,7 +290,7 @@
       padding: 14px 8px;
       border: 0;
       border-radius: 28px;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       box-shadow: 0 7px 14px rgba(60, 102, 59, 0.15);
       font-size: 17px;
       font-weight: 800;
@@ -351,19 +321,10 @@
     }
 
     .haus-aussen {
-      min-height: 630px;
+      min-height: 650px;
       padding: 20px;
-      border: 5px solid white;
-      border-radius: 34px;
       background:
-        linear-gradient(
-          to bottom,
-          #bdeaff 0%,
-          #bdeaff 34%,
-          #9cdd83 34%,
-          #9cdd83 100%
-        );
-      box-shadow: var(--schatten);
+        linear-gradient(to bottom, #bdeaff 0%, #bdeaff 34%, #9cdd83 34%, #9cdd83 100%);
     }
 
     .haus-emoji {
@@ -401,25 +362,14 @@
     }
 
     .wohnzimmer {
-      position: relative;
-      min-height: 610px;
-      overflow: hidden;
-      border: 5px solid white;
-      border-radius: 34px;
+      min-height: 650px;
       background:
-        linear-gradient(
-          to bottom,
-          #fff1d9 0%,
-          #fff1d9 72%,
-          #c89065 72%,
-          #c89065 100%
-        );
-      box-shadow: var(--schatten);
+        linear-gradient(to bottom, #fff1d9 0%, #fff1d9 72%, #c89065 72%, #c89065 100%);
     }
 
     .raum-wand {
       position: relative;
-      min-height: 430px;
+      min-height: 450px;
       padding: 18px;
     }
 
@@ -430,13 +380,7 @@
       border: 8px solid white;
       border-radius: 8px;
       background:
-        linear-gradient(
-          to bottom,
-          #9ee1ff 0%,
-          #9ee1ff 65%,
-          #94d87b 65%,
-          #94d87b 100%
-        );
+        linear-gradient(to bottom, #9ee1ff 0%, #9ee1ff 65%, #94d87b 65%, #94d87b 100%);
       box-shadow: 0 5px 12px rgba(72, 64, 50, 0.18);
     }
 
@@ -512,23 +456,17 @@
       font-size: 77px;
     }
 
-    .polly-im-zimmer {
+    .familie-im-zimmer {
       position: absolute;
       left: 18px;
       bottom: -130px;
-      font-size: 75px;
-      animation: pollyWackelt 2.4s ease-in-out infinite;
+      font-size: 63px;
+      animation: wackeln 2.4s ease-in-out infinite;
     }
 
-    @keyframes pollyWackelt {
-      0%,
-      100% {
-        transform: rotate(-2deg);
-      }
-
-      50% {
-        transform: rotate(3deg) translateY(-4px);
-      }
+    @keyframes wackeln {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg) translateY(-4px); }
     }
 
     .einrichten-leiste {
@@ -570,16 +508,15 @@
       background: #d8f5ce;
     }
 
-    .polly-bereich {
+    .polly-bereich,
+    .mama-bereich,
+    .laden {
       padding: 18px;
-      border: 5px solid white;
-      border-radius: 34px;
-      background:
-        radial-gradient(circle at center, #fff7fd, #eadcff);
-      box-shadow: var(--schatten);
+      background: radial-gradient(circle at center, #fff7fd, #eadcff);
     }
 
-    .polly-gross {
+    .polly-gross,
+    .mama-gross {
       margin: 8px 0 4px;
       text-align: center;
       font-size: 135px;
@@ -587,21 +524,15 @@
     }
 
     @keyframes atmen {
-      0%,
-      100% {
-        transform: scale(1);
-      }
-
-      50% {
-        transform: scale(1.035);
-      }
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
     }
 
-    .polly-spruch {
+    .spruch {
       min-height: 52px;
       margin: 7px auto 18px;
       padding: 12px;
-      max-width: 520px;
+      max-width: 540px;
       text-align: center;
       font-weight: 700;
       line-height: 1.4;
@@ -637,7 +568,6 @@
 
     .balken-fuellung {
       height: 100%;
-      width: 50%;
       border-radius: inherit;
       transition: width 0.4s ease;
       background: linear-gradient(90deg, var(--rosa), var(--lila));
@@ -667,13 +597,12 @@
       font-size: 28px;
     }
 
-    .laden {
-      padding: 18px;
-      border: 5px solid white;
-      border-radius: 34px;
-      background:
-        linear-gradient(to bottom, #ffe3f4, #eadfff);
-      box-shadow: var(--schatten);
+    .mama-karte {
+      padding: 14px;
+      margin-top: 14px;
+      background: white;
+      border-radius: 20px;
+      line-height: 1.5;
     }
 
     .verkaeufer {
@@ -746,17 +675,16 @@
       cursor: default;
     }
 
-    .garten {
+    .garten,
+    .park {
       min-height: 690px;
       padding: 19px;
-      border: 5px solid white;
-      border-radius: 34px;
       background:
         linear-gradient(to bottom, #bcecff 0%, #bcecff 26%, #9de185 26%, #9de185 100%);
-      box-shadow: var(--schatten);
     }
 
-    .garten-szene {
+    .garten-szene,
+    .park-figuren {
       text-align: center;
     }
 
@@ -777,9 +705,10 @@
       box-shadow: inset 0 0 20px rgba(44, 122, 162, 0.28);
     }
 
-    .garten-polly {
+    .garten-familie,
+    .park-figuren {
       margin: 8px 0 18px;
-      font-size: 88px;
+      font-size: 78px;
     }
 
     .garten-aktionen {
@@ -803,26 +732,10 @@
       margin-bottom: 4px;
     }
 
-    .park {
-      min-height: 670px;
-      padding: 19px;
-      border: 5px solid white;
-      border-radius: 34px;
-      background:
-        linear-gradient(to bottom, #bdeaff 0%, #bdeaff 25%, #a5e38b 25%, #a5e38b 100%);
-      box-shadow: var(--schatten);
-    }
-
     .park-kulisse {
       text-align: center;
       font-size: 65px;
       letter-spacing: 6px;
-    }
-
-    .park-figuren {
-      margin: 15px 0;
-      text-align: center;
-      font-size: 82px;
     }
 
     .park-aufgabe {
@@ -935,14 +848,11 @@
         font-size: 15px;
       }
 
-      .anzeige-chip {
-        padding: 6px 7px;
-      }
-
       .weltkarte,
       .haus-aussen,
       .wohnzimmer,
       .polly-bereich,
+      .mama-bereich,
       .laden,
       .garten,
       .park {
@@ -950,7 +860,7 @@
       }
 
       .weltkarte {
-        min-height: 640px;
+        min-height: 660px;
         padding: 14px;
       }
 
@@ -962,15 +872,6 @@
         font-size: 48px;
       }
 
-      .raum-wand {
-        padding-left: 8px;
-        padding-right: 8px;
-      }
-
-      #platz-sofa {
-        width: 185px;
-      }
-
       .inventar-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
@@ -980,1368 +881,711 @@
 
 <body>
 
-  <!-- STARTSEITE -->
-
   <section id="startseite" class="seite aktiv">
-
     <div class="startkarte">
-
-      <div class="start-figuren">
-        👧🏻 🐶 🏡
-      </div>
-
-      <h1>Emilia & Polly</h1>
-
+      <div class="start-figuren">👩🏻 👧🏻 🐶 🏡</div>
+      <h1>Emilia, Mama & Polly</h1>
       <h2>Unser Traumhaus</h2>
-
       <p>
-        Baue euer Zuhause, kümmere dich um Polly,
-        kaufe schöne Dinge und erlebt zusammen
-        kleine Abenteuer.
+        Baut euer Zuhause, kümmert euch um Polly,
+        erlebt gemeinsam kleine Abenteuer und sammelt
+        Sterne und Münzen.
       </p>
-
-      <button class="hauptbutton" onclick="spielStarten()">
-        ▶️ Spielen
-      </button>
-
-      <div class="kleiner-hinweis">
-        Dein Spielstand wird automatisch gespeichert.
-      </div>
-
+      <button class="hauptbutton" onclick="spielStarten()">▶️ Spielen</button>
+      <div class="kleiner-hinweis">Dein Spielstand wird automatisch gespeichert.</div>
     </div>
-
   </section>
 
-
-  <!-- HAUPTSPIEL -->
-
   <section id="hauptspiel" class="seite">
-
     <div class="app-bereich">
 
       <header class="kopfzeile">
-
         <div class="kopf-links">
-
-          <button
-            id="zurueckButton"
-            class="zurueck-button"
-            onclick="zurWelt()"
-            aria-label="Zurück zur Polly-Welt"
-          >
-            ←
-          </button>
-
-          <h1 id="seitentitel" class="seitentitel">
-            Polly-Welt
-          </h1>
-
+          <button id="zurueckButton" class="zurueck-button" onclick="zurWelt()">←</button>
+          <h1 id="seitentitel" class="seitentitel">Polly-Welt</h1>
         </div>
 
         <div class="waehrung">
-
-          <span class="anzeige-chip">
-            ⭐ <span id="sterneAnzeige">0</span>
-          </span>
-
-          <span class="anzeige-chip muenzen">
-            🪙 <span id="muenzenAnzeige">100</span>
-          </span>
-
+          <span class="anzeige-chip">⭐ <span id="sterneAnzeige">0</span></span>
+          <span class="anzeige-chip muenzen">🪙 <span id="muenzenAnzeige">100</span></span>
         </div>
-
       </header>
 
-
-      <!-- WELTKARTE -->
-
       <main id="weltAnsicht" class="spielansicht aktiv">
-
         <div class="weltkarte">
-
           <div class="himmel">
-
-            <div class="sonne">
-              ☀️
-            </div>
-
-            <div class="wolken">
-              <span>☁️</span>
-              <span>☁️</span>
-            </div>
-
-            <div class="welt-figuren">
-              👧🏻 🐶
-            </div>
-
+            <div class="sonne">☀️</div>
+            <div class="wolken"><span>☁️</span><span>☁️</span></div>
+            <div class="welt-figuren">👩🏻 👧🏻 🐶</div>
           </div>
 
           <div class="willkommensschild">
-            Willkommen in eurer neuen Spielwelt!
+            Willkommen in eurer gemeinsamen Spielwelt!
           </div>
 
           <div class="orte-grid">
-
-            <button
-              class="ort-button"
-              onclick="ansichtOeffnen('hausAnsicht', 'Traumhaus')"
-            >
-              <span class="ort-icon">🏡</span>
-              Traumhaus
+            <button class="ort-button" onclick="ansichtOeffnen('hausAnsicht','Traumhaus')">
+              <span class="ort-icon">🏡</span>Traumhaus
             </button>
 
-            <button
-              class="ort-button"
-              onclick="ansichtOeffnen('pollyAnsicht', 'Polly')"
-            >
-              <span class="ort-icon">🐶</span>
-              Polly
+            <button class="ort-button" onclick="ansichtOeffnen('mamaAnsicht','Mama')">
+              <span class="ort-icon">👩🏻</span>Mama
             </button>
 
-            <button
-              class="ort-button"
-              onclick="ansichtOeffnen('ladenAnsicht', 'Hundeladen')"
-            >
-              <span class="ort-icon">🐾</span>
-              Hundeladen
+            <button class="ort-button" onclick="ansichtOeffnen('pollyAnsicht','Polly')">
+              <span class="ort-icon">🐶</span>Polly
             </button>
 
-            <button
-              class="ort-button"
-              onclick="ansichtOeffnen('gartenAnsicht', 'Garten')"
-            >
-              <span class="ort-icon">🌳</span>
-              Garten
+            <button class="ort-button" onclick="ansichtOeffnen('ladenAnsicht','Hundeladen')">
+              <span class="ort-icon">🐾</span>Hundeladen
             </button>
 
-            <button
-              class="ort-button"
-              onclick="ansichtOeffnen('parkAnsicht', 'Park')"
-            >
-              <span class="ort-icon">🛝</span>
-              Park
+            <button class="ort-button" onclick="ansichtOeffnen('gartenAnsicht','Garten')">
+              <span class="ort-icon">🌳</span>Garten
             </button>
 
-            <button
-              class="ort-button gesperrt"
-              onclick="meldungZeigen('🔒 Der Modeladen wird später eröffnet.')"
-            >
-              <span class="ort-icon">👗</span>
-              Modeladen
+            <button class="ort-button" onclick="ansichtOeffnen('parkAnsicht','Park')">
+              <span class="ort-icon">🛝</span>Park
             </button>
-
           </div>
-
         </div>
-
 
         <div class="tagesgeschenk">
-
-          <div class="geschenk-icon">
-            🎁
-          </div>
-
+          <div class="geschenk-icon">🎁</div>
           <strong>Tägliches Geschenk</strong>
-
-          <p id="geschenkText">
-            Hole dir heute 25 Münzen!
-          </p>
-
-          <button
-            id="geschenkButton"
-            class="geschenk-button"
-            onclick="tagesgeschenkHolen()"
-          >
+          <p id="geschenkText">Hole dir heute 25 Münzen!</p>
+          <button id="geschenkButton" class="geschenk-button" onclick="tagesgeschenkHolen()">
             Geschenk öffnen
           </button>
-
         </div>
-
 
         <div class="reset-bereich">
-
-          <button
-            class="reset-button"
-            onclick="spielZuruecksetzen()"
-          >
-            Spielstand zurücksetzen
-          </button>
-
+          <button class="reset-button" onclick="spielZuruecksetzen()">Spielstand zurücksetzen</button>
         </div>
-
       </main>
-
-
-      <!-- HAUSÜBERSICHT -->
 
       <main id="hausAnsicht" class="spielansicht">
-
         <div class="haus-aussen">
-
-          <h2 class="bereich-ueberschrift">
-            Unser Traumhaus
-          </h2>
-
-          <p class="bereich-text">
-            Wähle einen Raum aus.
-          </p>
-
-          <div class="haus-emoji">
-            🏡
-          </div>
+          <h2 class="bereich-ueberschrift">Unser Traumhaus</h2>
+          <p class="bereich-text">Wählt einen Raum aus.</p>
+          <div class="haus-emoji">🏡</div>
 
           <div class="raum-grid">
-
-            <button
-              class="raum-button"
-              onclick="ansichtOeffnen('wohnzimmerAnsicht', 'Wohnzimmer')"
-            >
-              <span>🛋️</span>
-              Wohnzimmer
+            <button class="raum-button" onclick="ansichtOeffnen('wohnzimmerAnsicht','Wohnzimmer')">
+              <span>🛋️</span>Wohnzimmer
             </button>
 
-            <button
-              class="raum-button gesperrt"
-              onclick="meldungZeigen('🔒 Die Küche wird mit 5 Sternen freigeschaltet.')"
-            >
-              <span>🍳</span>
-              Küche
+            <button class="raum-button gesperrt" onclick="meldungZeigen('🔒 Die Küche wird später freigeschaltet.')">
+              <span>🍳</span>Küche
             </button>
 
-            <button
-              class="raum-button gesperrt"
-              onclick="meldungZeigen('🔒 Emilias Schlafzimmer wird später eingerichtet.')"
-            >
-              <span>🛏️</span>
-              Emilias Zimmer
+            <button class="raum-button gesperrt" onclick="meldungZeigen('🔒 Emilias Zimmer kommt bald dazu.')">
+              <span>🛏️</span>Emilias Zimmer
             </button>
 
-            <button
-              class="raum-button gesperrt"
-              onclick="meldungZeigen('🔒 Pollys Hundezimmer ist noch nicht fertig.')"
-            >
-              <span>🐾</span>
-              Hundezimmer
+            <button class="raum-button gesperrt" onclick="meldungZeigen('🔒 Mamas Zimmer wird später eingerichtet.')">
+              <span>☕</span>Mamas Zimmer
             </button>
 
-            <button
-              class="raum-button gesperrt"
-              onclick="meldungZeigen('🔒 Das Badezimmer kommt bald dazu.')"
-            >
-              <span>🛁</span>
-              Badezimmer
+            <button class="raum-button gesperrt" onclick="meldungZeigen('🔒 Pollys Hundezimmer ist noch nicht fertig.')">
+              <span>🐾</span>Hundezimmer
             </button>
 
-            <button
-              class="raum-button gesperrt"
-              onclick="meldungZeigen('🔒 Das Traumzimmer wird später freigeschaltet.')"
-            >
-              <span>✨</span>
-              Traumzimmer
+            <button class="raum-button gesperrt" onclick="meldungZeigen('🔒 Das Badezimmer kommt bald dazu.')">
+              <span>🛁</span>Badezimmer
             </button>
-
           </div>
-
         </div>
-
       </main>
 
-
-      <!-- WOHNZIMMER -->
-
       <main id="wohnzimmerAnsicht" class="spielansicht">
-
         <div class="wohnzimmer">
-
           <div class="raum-wand">
-
             <div class="raum-fenster"></div>
+            <div class="raum-name">Wohnzimmer</div>
+            <p class="raum-hinweis">Kauft Möbel und stellt sie hier auf.</p>
 
-            <div class="raum-name">
-              Wohnzimmer
-            </div>
+            <div id="platz-sofa" class="moebel-platz">+</div>
+            <div id="platz-lampe" class="moebel-platz">+</div>
+            <div id="platz-pflanze" class="moebel-platz">+</div>
+            <div id="platz-teppich" class="moebel-platz">+</div>
+            <div id="platz-hundebett" class="moebel-platz">+</div>
 
-            <p class="raum-hinweis">
-              Kaufe Möbel im Hundeladen und stelle sie hier auf.
-            </p>
-
-            <div id="platz-sofa" class="moebel-platz">
-              +
-            </div>
-
-            <div id="platz-lampe" class="moebel-platz">
-              +
-            </div>
-
-            <div id="platz-pflanze" class="moebel-platz">
-              +
-            </div>
-
-            <div id="platz-teppich" class="moebel-platz">
-              +
-            </div>
-
-            <div id="platz-hundebett" class="moebel-platz">
-              +
-            </div>
-
-            <div class="polly-im-zimmer">
-              🐶
-            </div>
-
+            <div class="familie-im-zimmer">👩🏻 👧🏻 🐶</div>
           </div>
 
           <div class="einrichten-leiste">
-
-            <h3>
-              Meine Möbel
-            </h3>
-
-            <div id="inventarListe" class="inventar-grid">
-            </div>
-
+            <h3>Meine Möbel</h3>
+            <div id="inventarListe" class="inventar-grid"></div>
           </div>
-
         </div>
-
       </main>
 
-
-      <!-- POLLY -->
-
-      <main id="pollyAnsicht" class="spielansicht">
-
-        <div class="polly-bereich">
-
-          <h2 class="bereich-ueberschrift">
-            Kümmere dich um Polly
-          </h2>
-
-          <div class="polly-gross">
-            🐶
-          </div>
-
-          <div id="pollySpruch" class="polly-spruch">
-            Polly freut sich, dich zu sehen! 💜
+      <main id="mamaAnsicht" class="spielansicht">
+        <div class="mama-bereich">
+          <h2 class="bereich-ueberschrift">Zeit mit Mama</h2>
+          <div class="mama-gross">👩🏻</div>
+          <div id="mamaSpruch" class="spruch">
+            Mama freut sich auf gemeinsame Zeit mit Emilia und Polly. ❤️
           </div>
 
           <div class="beduerfnisse">
-
             <div class="beduerfnis">
-
               <div class="beduerfnis-kopf">
-                <span>🍖 Hunger</span>
-                <span id="hungerWert">75</span>
+                <span>☕ Kaffee-Energie</span>
+                <span id="mamaEnergieWert">65</span>
               </div>
-
               <div class="balken">
-                <div id="hungerBalken" class="balken-fuellung"></div>
+                <div id="mamaEnergieBalken" class="balken-fuellung"></div>
               </div>
-
             </div>
 
             <div class="beduerfnis">
-
               <div class="beduerfnis-kopf">
-                <span>🎾 Spaß</span>
-                <span id="spassWert">70</span>
+                <span>❤️ Familienzeit</span>
+                <span id="familienzeitWert">70</span>
               </div>
-
               <div class="balken">
-                <div id="spassBalken" class="balken-fuellung"></div>
+                <div id="familienzeitBalken" class="balken-fuellung"></div>
               </div>
-
             </div>
-
-            <div class="beduerfnis">
-
-              <div class="beduerfnis-kopf">
-                <span>💜 Liebe</span>
-                <span id="liebeWert">80</span>
-              </div>
-
-              <div class="balken">
-                <div id="liebeBalken" class="balken-fuellung"></div>
-              </div>
-
-            </div>
-
-            <div class="beduerfnis">
-
-              <div class="beduerfnis-kopf">
-                <span>🌙 Energie</span>
-                <span id="energieWert">65</span>
-              </div>
-
-              <div class="balken">
-                <div id="energieBalken" class="balken-fuellung"></div>
-              </div>
-
-            </div>
-
           </div>
 
           <div class="aktions-grid">
-
-            <button
-              class="aktion-button"
-              onclick="pollyAktion('fuettern')"
-            >
-              <span>🍖</span>
-              Füttern
+            <button class="aktion-button" onclick="mamaAktion('kaffee')">
+              <span>☕</span>Kaffee trinken
             </button>
 
-            <button
-              class="aktion-button"
-              onclick="pollyAktion('spielen')"
-            >
-              <span>🎾</span>
-              Spielen
+            <button class="aktion-button" onclick="mamaAktion('kochen')">
+              <span>🍝</span>Zusammen kochen
             </button>
 
-            <button
-              class="aktion-button"
-              onclick="pollyAktion('streicheln')"
-            >
-              <span>💜</span>
-              Streicheln
+            <button class="aktion-button" onclick="mamaAktion('filmabend')">
+              <span>🍿</span>Filmabend
             </button>
 
-            <button
-              class="aktion-button"
-              onclick="pollyAktion('schlafen')"
-            >
-              <span>🌙</span>
-              Schlafen
+            <button class="aktion-button" onclick="mamaAktion('spaziergang')">
+              <span>🐾</span>Spaziergang
             </button>
-
           </div>
 
+          <div class="mama-karte">
+            <strong>Mamas besondere Rolle:</strong><br>
+            Mama hilft beim Einrichten, kümmert sich gemeinsam mit Emilia um Polly
+            und sammelt bei Familienaufgaben zusätzliche Sterne.
+          </div>
         </div>
-
       </main>
 
+      <main id="pollyAnsicht" class="spielansicht">
+        <div class="polly-bereich">
+          <h2 class="bereich-ueberschrift">Kümmert euch um Polly</h2>
+          <div class="polly-gross">🐶</div>
+          <div id="pollySpruch" class="spruch">Polly freut sich, euch zu sehen! 💜</div>
 
-      <!-- HUNDELADEN -->
+          <div class="beduerfnisse">
+            <div class="beduerfnis">
+              <div class="beduerfnis-kopf"><span>🍖 Hunger</span><span id="hungerWert">75</span></div>
+              <div class="balken"><div id="hungerBalken" class="balken-fuellung"></div></div>
+            </div>
+
+            <div class="beduerfnis">
+              <div class="beduerfnis-kopf"><span>🎾 Spaß</span><span id="spassWert">70</span></div>
+              <div class="balken"><div id="spassBalken" class="balken-fuellung"></div></div>
+            </div>
+
+            <div class="beduerfnis">
+              <div class="beduerfnis-kopf"><span>💜 Liebe</span><span id="liebeWert">80</span></div>
+              <div class="balken"><div id="liebeBalken" class="balken-fuellung"></div></div>
+            </div>
+
+            <div class="beduerfnis">
+              <div class="beduerfnis-kopf"><span>🌙 Energie</span><span id="energieWert">65</span></div>
+              <div class="balken"><div id="energieBalken" class="balken-fuellung"></div></div>
+            </div>
+          </div>
+
+          <div class="aktions-grid">
+            <button class="aktion-button" onclick="pollyAktion('fuettern')"><span>🍖</span>Füttern</button>
+            <button class="aktion-button" onclick="pollyAktion('spielen')"><span>🎾</span>Spielen</button>
+            <button class="aktion-button" onclick="pollyAktion('streicheln')"><span>💜</span>Streicheln</button>
+            <button class="aktion-button" onclick="pollyAktion('schlafen')"><span>🌙</span>Schlafen</button>
+          </div>
+        </div>
+      </main>
 
       <main id="ladenAnsicht" class="spielansicht">
-
         <div class="laden">
-
-          <h2 class="bereich-ueberschrift">
-            Hundeladen
-          </h2>
+          <h2 class="bereich-ueberschrift">Hundeladen</h2>
 
           <div class="verkaeufer">
-
-            <div class="verkaeufer-figur">
-              👨🏻
-            </div>
-
+            <div class="verkaeufer-figur">👨🏻</div>
             <div class="verkaeufer-text">
-
               <strong>Ben:</strong><br>
-
-              Hallo Emilia! Hier findest du schöne Dinge
-              für Polly und euer Wohnzimmer.
-
+              Hallo ihr drei! Hier findet ihr schöne Dinge für Polly und euer Wohnzimmer.
             </div>
-
           </div>
 
-          <div id="produktListe" class="produkt-grid">
-          </div>
-
+          <div id="produktListe" class="produkt-grid"></div>
         </div>
-
       </main>
 
-
-      <!-- GARTEN -->
-
       <main id="gartenAnsicht" class="spielansicht">
-
         <div class="garten">
-
-          <h2 class="bereich-ueberschrift">
-            Garten
-          </h2>
+          <h2 class="bereich-ueberschrift">Garten</h2>
 
           <div class="garten-szene">
-
-            <div class="garten-baeume">
-              <span>🌳</span>
-              <span>🌳</span>
-            </div>
-
-            <div class="pool">
-              🛟 💦
-            </div>
-
-            <div class="garten-polly">
-              👧🏻 🐶
-            </div>
-
+            <div class="garten-baeume"><span>🌳</span><span>🌳</span></div>
+            <div class="pool">🛟 💦</div>
+            <div class="garten-familie">👩🏻 👧🏻 🐶</div>
           </div>
 
           <div class="garten-aktionen">
-
-            <button
-              class="garten-button"
-              onclick="gartenAktion('ball')"
-            >
-              <span>🎾</span>
-              Ball spielen
-            </button>
-
-            <button
-              class="garten-button"
-              onclick="gartenAktion('pool')"
-            >
-              <span>💦</span>
-              Planschen
-            </button>
-
-            <button
-              class="garten-button"
-              onclick="gartenAktion('training')"
-            >
-              <span>🏆</span>
-              Trainieren
-            </button>
-
-            <button
-              class="garten-button"
-              onclick="gartenAktion('kuscheln')"
-            >
-              <span>🧺</span>
-              Auf der Decke kuscheln
-            </button>
-
+            <button class="garten-button" onclick="gartenAktion('ball')"><span>🎾</span>Ball spielen</button>
+            <button class="garten-button" onclick="gartenAktion('pool')"><span>💦</span>Planschen</button>
+            <button class="garten-button" onclick="gartenAktion('training')"><span>🏆</span>Trainieren</button>
+            <button class="garten-button" onclick="gartenAktion('picknick')"><span>🧺</span>Familienpicknick</button>
           </div>
-
         </div>
-
       </main>
 
-
-      <!-- PARK -->
-
       <main id="parkAnsicht" class="spielansicht">
-
         <div class="park">
-
-          <h2 class="bereich-ueberschrift">
-            Park
-          </h2>
-
-          <div class="park-kulisse">
-            🌳 🛝 🌳
-          </div>
-
-          <div class="park-figuren">
-            👧🏻 🐶
-          </div>
+          <h2 class="bereich-ueberschrift">Park</h2>
+          <div class="park-kulisse">🌳 🛝 🌳</div>
+          <div class="park-figuren">👩🏻 👧🏻 🐶</div>
 
           <div class="park-aufgabe">
-
-            <h3>
-              Toms Blumen-Aufgabe
-            </h3>
-
-            <p>
-              Finde alle sechs Blumen im Park.
-              Für jede Blume bekommst du 3 Münzen.
-            </p>
-
-            <strong id="blumenFortschritt">
-              Gefunden: 0 von 6
-            </strong>
-
+            <h3>Toms Blumen-Aufgabe</h3>
+            <p>Findet alle sechs Blumen. Für jede Blume gibt es 3 Münzen.</p>
+            <strong id="blumenFortschritt">Gefunden: 0 von 6</strong>
           </div>
 
           <div id="blumenfeld" class="blumenfeld">
-
-            <button class="blume" onclick="blumeFinden(this, 0)">
-              🌷
-            </button>
-
-            <button class="blume" onclick="blumeFinden(this, 1)">
-              🌼
-            </button>
-
-            <button class="blume" onclick="blumeFinden(this, 2)">
-              🌸
-            </button>
-
-            <button class="blume" onclick="blumeFinden(this, 3)">
-              🌻
-            </button>
-
-            <button class="blume" onclick="blumeFinden(this, 4)">
-              🌹
-            </button>
-
-            <button class="blume" onclick="blumeFinden(this, 5)">
-              🪻
-            </button>
-
+            <button class="blume" onclick="blumeFinden(this,0)">🌷</button>
+            <button class="blume" onclick="blumeFinden(this,1)">🌼</button>
+            <button class="blume" onclick="blumeFinden(this,2)">🌸</button>
+            <button class="blume" onclick="blumeFinden(this,3)">🌻</button>
+            <button class="blume" onclick="blumeFinden(this,4)">🌹</button>
+            <button class="blume" onclick="blumeFinden(this,5)">🪻</button>
           </div>
-
         </div>
-
       </main>
 
     </div>
-
   </section>
 
-
-  <!-- KLEINE MELDUNG -->
-
-  <div id="meldung" class="meldung">
-    Hallo!
-  </div>
-
+  <div id="meldung" class="meldung">Hallo!</div>
 
   <script>
     const startSpielstand = {
       muenzen: 100,
       sterne: 0,
-
       beduerfnisse: {
         hunger: 75,
         spass: 70,
         liebe: 80,
         energie: 65
       },
-
+      mama: {
+        energie: 65,
+        familienzeit: 70
+      },
       gekauft: [],
-
       aufgestellt: [],
-
-      blumen: [
-        false,
-        false,
-        false,
-        false,
-        false,
-        false
-      ],
-
+      blumen: [false, false, false, false, false, false],
       tagesgeschenkDatum: ""
     };
 
-
     const produkte = [
-      {
-        id: "sofa",
-        name: "Gemütliches Sofa",
-        icon: "🛋️",
-        preis: 40
-      },
-
-      {
-        id: "teppich",
-        name: "Rosa Teppich",
-        icon: "🟪",
-        preis: 25
-      },
-
-      {
-        id: "lampe",
-        name: "Stehlampe",
-        icon: "💡",
-        preis: 20
-      },
-
-      {
-        id: "pflanze",
-        name: "Zimmerpflanze",
-        icon: "🪴",
-        preis: 18
-      },
-
-      {
-        id: "hundebett",
-        name: "Pollys Hundebett",
-        icon: "🛏️",
-        preis: 35
-      },
-
-      {
-        id: "ball",
-        name: "Neuer Spielball",
-        icon: "🎾",
-        preis: 12
-      },
-
-      {
-        id: "leckerli",
-        name: "Leckerli-Tüte",
-        icon: "🦴",
-        preis: 10
-      },
-
-      {
-        id: "halsband",
-        name: "Lila Halsband",
-        icon: "💜",
-        preis: 28
-      }
+      { id: "sofa", name: "Gemütliches Sofa", icon: "🛋️", preis: 40 },
+      { id: "teppich", name: "Rosa Teppich", icon: "🟪", preis: 25 },
+      { id: "lampe", name: "Stehlampe", icon: "💡", preis: 20 },
+      { id: "pflanze", name: "Zimmerpflanze", icon: "🪴", preis: 18 },
+      { id: "hundebett", name: "Pollys Hundebett", icon: "🛏️", preis: 35 },
+      { id: "ball", name: "Neuer Spielball", icon: "🎾", preis: 12 },
+      { id: "leckerli", name: "Leckerli-Tüte", icon: "🦴", preis: 10 },
+      { id: "halsband", name: "Lila Halsband", icon: "💜", preis: 28 }
     ];
 
-
     let spielstand = ladenOderNeu();
-
-
     let aktuelleAnsicht = "weltAnsicht";
-
-
     let meldungsZeitgeber;
-
 
     function ladenOderNeu() {
       try {
-        const gespeichert =
-          localStorage.getItem("emiliaPollySpielstand");
-
-        if (!gespeichert) {
-          return JSON.parse(
-            JSON.stringify(startSpielstand)
-          );
-        }
+        const gespeichert = localStorage.getItem("emiliaMamaPollySpielstand");
+        if (!gespeichert) return JSON.parse(JSON.stringify(startSpielstand));
 
         const daten = JSON.parse(gespeichert);
 
         return {
-          ...JSON.parse(
-            JSON.stringify(startSpielstand)
-          ),
-
+          ...JSON.parse(JSON.stringify(startSpielstand)),
           ...daten,
-
           beduerfnisse: {
             ...startSpielstand.beduerfnisse,
             ...(daten.beduerfnisse || {})
           },
-
-          gekauft:
-            Array.isArray(daten.gekauft)
-              ? daten.gekauft
-              : [],
-
-          aufgestellt:
-            Array.isArray(daten.aufgestellt)
-              ? daten.aufgestellt
-              : [],
-
-          blumen:
-            Array.isArray(daten.blumen)
-              ? daten.blumen
-              : [...startSpielstand.blumen]
+          mama: {
+            ...startSpielstand.mama,
+            ...(daten.mama || {})
+          },
+          gekauft: Array.isArray(daten.gekauft) ? daten.gekauft : [],
+          aufgestellt: Array.isArray(daten.aufgestellt) ? daten.aufgestellt : [],
+          blumen: Array.isArray(daten.blumen) ? daten.blumen : [...startSpielstand.blumen]
         };
-      } catch (fehler) {
-        return JSON.parse(
-          JSON.stringify(startSpielstand)
-        );
+      } catch {
+        return JSON.parse(JSON.stringify(startSpielstand));
       }
     }
-
 
     function speichern() {
-      localStorage.setItem(
-        "emiliaPollySpielstand",
-        JSON.stringify(spielstand)
-      );
+      localStorage.setItem("emiliaMamaPollySpielstand", JSON.stringify(spielstand));
     }
-
 
     function spielStarten() {
-      document
-        .getElementById("startseite")
-        .classList.remove("aktiv");
-
-      document
-        .getElementById("hauptspiel")
-        .classList.add("aktiv");
-
+      document.getElementById("startseite").classList.remove("aktiv");
+      document.getElementById("hauptspiel").classList.add("aktiv");
       aktualisieren();
     }
-
 
     function ansichtOeffnen(ansichtId, titel) {
-      document
-        .querySelectorAll(".spielansicht")
-        .forEach((element) => {
-          element.classList.remove("aktiv");
-        });
-
-      const neueAnsicht =
-        document.getElementById(ansichtId);
-
-      if (!neueAnsicht) {
-        return;
-      }
+      document.querySelectorAll(".spielansicht").forEach(el => el.classList.remove("aktiv"));
+      const neueAnsicht = document.getElementById(ansichtId);
+      if (!neueAnsicht) return;
 
       neueAnsicht.classList.add("aktiv");
-
       aktuelleAnsicht = ansichtId;
-
-      document.getElementById("seitentitel").textContent =
-        titel;
-
-      document
-        .getElementById("zurueckButton")
-        .classList.add("sichtbar");
-
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-
+      document.getElementById("seitentitel").textContent = titel;
+      document.getElementById("zurueckButton").classList.add("sichtbar");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       aktualisieren();
     }
-
 
     function zurWelt() {
       if (aktuelleAnsicht === "wohnzimmerAnsicht") {
-        ansichtOeffnen(
-          "hausAnsicht",
-          "Traumhaus"
-        );
-
+        ansichtOeffnen("hausAnsicht", "Traumhaus");
         return;
       }
 
-      document
-        .querySelectorAll(".spielansicht")
-        .forEach((element) => {
-          element.classList.remove("aktiv");
-        });
-
-      document
-        .getElementById("weltAnsicht")
-        .classList.add("aktiv");
-
+      document.querySelectorAll(".spielansicht").forEach(el => el.classList.remove("aktiv"));
+      document.getElementById("weltAnsicht").classList.add("aktiv");
       aktuelleAnsicht = "weltAnsicht";
-
-      document.getElementById("seitentitel").textContent =
-        "Polly-Welt";
-
-      document
-        .getElementById("zurueckButton")
-        .classList.remove("sichtbar");
-
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-
+      document.getElementById("seitentitel").textContent = "Polly-Welt";
+      document.getElementById("zurueckButton").classList.remove("sichtbar");
+      window.scrollTo({ top: 0, behavior: "smooth" });
       aktualisieren();
     }
 
+    function wertBegrenzen(wert) {
+      return Math.max(0, Math.min(100, wert));
+    }
 
     function aktualisieren() {
-      document.getElementById("muenzenAnzeige").textContent =
-        spielstand.muenzen;
-
-      document.getElementById("sterneAnzeige").textContent =
-        spielstand.sterne;
+      document.getElementById("muenzenAnzeige").textContent = spielstand.muenzen;
+      document.getElementById("sterneAnzeige").textContent = spielstand.sterne;
 
       beduerfnisseAktualisieren();
-
+      mamaAktualisieren();
       produktListeErstellen();
-
       inventarErstellen();
-
       wohnzimmerAktualisieren();
-
       blumenAktualisieren();
-
       tagesgeschenkAktualisieren();
-
       speichern();
     }
 
-
-    function wertBegrenzen(wert) {
-      return Math.max(
-        0,
-        Math.min(100, wert)
-      );
-    }
-
-
     function beduerfnisseAktualisieren() {
-      const werte = spielstand.beduerfnisse;
+      const w = spielstand.beduerfnisse;
 
-      document.getElementById("hungerWert").textContent =
-        werte.hunger;
+      document.getElementById("hungerWert").textContent = w.hunger;
+      document.getElementById("spassWert").textContent = w.spass;
+      document.getElementById("liebeWert").textContent = w.liebe;
+      document.getElementById("energieWert").textContent = w.energie;
 
-      document.getElementById("spassWert").textContent =
-        werte.spass;
-
-      document.getElementById("liebeWert").textContent =
-        werte.liebe;
-
-      document.getElementById("energieWert").textContent =
-        werte.energie;
-
-      document.getElementById("hungerBalken").style.width =
-        werte.hunger + "%";
-
-      document.getElementById("spassBalken").style.width =
-        werte.spass + "%";
-
-      document.getElementById("liebeBalken").style.width =
-        werte.liebe + "%";
-
-      document.getElementById("energieBalken").style.width =
-        werte.energie + "%";
+      document.getElementById("hungerBalken").style.width = w.hunger + "%";
+      document.getElementById("spassBalken").style.width = w.spass + "%";
+      document.getElementById("liebeBalken").style.width = w.liebe + "%";
+      document.getElementById("energieBalken").style.width = w.energie + "%";
     }
 
+    function mamaAktualisieren() {
+      const m = spielstand.mama;
+
+      document.getElementById("mamaEnergieWert").textContent = m.energie;
+      document.getElementById("familienzeitWert").textContent = m.familienzeit;
+      document.getElementById("mamaEnergieBalken").style.width = m.energie + "%";
+      document.getElementById("familienzeitBalken").style.width = m.familienzeit + "%";
+    }
 
     function pollyAktion(aktion) {
-      const werte = spielstand.beduerfnisse;
-
+      const w = spielstand.beduerfnisse;
       let spruch = "";
       let belohnung = 0;
 
       if (aktion === "fuettern") {
-        werte.hunger =
-          wertBegrenzen(werte.hunger + 24);
-
-        werte.energie =
-          wertBegrenzen(werte.energie + 4);
-
-        spruch =
-          "Mmmh! Polly hat ihr Futter aufgefuttert. 🍖";
+        w.hunger = wertBegrenzen(w.hunger + 24);
+        w.energie = wertBegrenzen(w.energie + 4);
+        spruch = "Mmmh! Polly hat ihr Futter aufgefuttert. 🍖";
       }
 
       if (aktion === "spielen") {
-        werte.spass =
-          wertBegrenzen(werte.spass + 22);
-
-        werte.liebe =
-          wertBegrenzen(werte.liebe + 5);
-
-        werte.energie =
-          wertBegrenzen(werte.energie - 8);
-
-        spruch =
-          "Polly flitzt glücklich hinter dem Ball her! 🎾";
-
+        w.spass = wertBegrenzen(w.spass + 22);
+        w.liebe = wertBegrenzen(w.liebe + 5);
+        w.energie = wertBegrenzen(w.energie - 8);
+        spruch = "Polly flitzt glücklich hinter dem Ball her! 🎾";
         belohnung = 2;
       }
 
       if (aktion === "streicheln") {
-        werte.liebe =
-          wertBegrenzen(werte.liebe + 20);
-
-        werte.spass =
-          wertBegrenzen(werte.spass + 4);
-
-        spruch =
-          "Polly kuschelt sich ganz nah an Emilia. 💜";
+        w.liebe = wertBegrenzen(w.liebe + 20);
+        w.spass = wertBegrenzen(w.spass + 4);
+        spruch = "Polly kuschelt sich an Emilia und Mama. 💜";
       }
 
       if (aktion === "schlafen") {
-        werte.energie =
-          wertBegrenzen(werte.energie + 27);
-
-        werte.hunger =
-          wertBegrenzen(werte.hunger - 5);
-
-        spruch =
-          "Polly macht ein gemütliches Nickerchen. 🌙";
+        w.energie = wertBegrenzen(w.energie + 27);
+        w.hunger = wertBegrenzen(w.hunger - 5);
+        spruch = "Polly macht ein gemütliches Nickerchen. 🌙";
       }
 
-      if (belohnung > 0) {
-        spielstand.muenzen += belohnung;
+      spielstand.muenzen += belohnung;
+      if (belohnung) spruch += " +" + belohnung + " Münzen!";
 
-        spruch +=
-          " +" + belohnung + " Münzen!";
-      }
-
-      document.getElementById("pollySpruch").textContent =
-        spruch;
-
+      document.getElementById("pollySpruch").textContent = spruch;
       aktualisieren();
     }
 
+    function mamaAktion(aktion) {
+      const m = spielstand.mama;
+      const w = spielstand.beduerfnisse;
+      let text = "";
+      let muenzen = 0;
+      let sterne = 0;
+
+      if (aktion === "kaffee") {
+        m.energie = wertBegrenzen(m.energie + 25);
+        text = "☕ Mama trinkt einen Kaffee und ist wieder voller Energie.";
+      }
+
+      if (aktion === "kochen") {
+        m.energie = wertBegrenzen(m.energie - 8);
+        m.familienzeit = wertBegrenzen(m.familienzeit + 15);
+        w.hunger = wertBegrenzen(w.hunger + 10);
+        text = "🍝 Mama und Emilia kochen zusammen. Polly hofft natürlich auf ein Häppchen.";
+        muenzen = 4;
+      }
+
+      if (aktion === "filmabend") {
+        m.familienzeit = wertBegrenzen(m.familienzeit + 20);
+        m.energie = wertBegrenzen(m.energie + 5);
+        w.liebe = wertBegrenzen(w.liebe + 8);
+        text = "🍿 Filmabend! Alle kuscheln gemeinsam auf dem Sofa.";
+        sterne = 1;
+      }
+
+      if (aktion === "spaziergang") {
+        m.energie = wertBegrenzen(m.energie - 6);
+        m.familienzeit = wertBegrenzen(m.familienzeit + 12);
+        w.spass = wertBegrenzen(w.spass + 12);
+        w.energie = wertBegrenzen(w.energie - 4);
+        text = "🐾 Mama, Emilia und Polly gehen zusammen spazieren.";
+        muenzen = 3;
+      }
+
+      spielstand.muenzen += muenzen;
+      spielstand.sterne += sterne;
+
+      if (muenzen) text += " +" + muenzen + " Münzen!";
+      if (sterne) text += " +" + sterne + " Stern!";
+
+      document.getElementById("mamaSpruch").textContent = text;
+      aktualisieren();
+    }
 
     function produktListeErstellen() {
-      const liste =
-        document.getElementById("produktListe");
-
+      const liste = document.getElementById("produktListe");
       liste.innerHTML = "";
 
-      produkte.forEach((produkt) => {
-        const gekauft =
-          spielstand.gekauft.includes(produkt.id);
-
-        const produktElement =
-          document.createElement("div");
-
-        produktElement.className = "produkt";
-
-        produktElement.innerHTML = `
+      produkte.forEach(produkt => {
+        const gekauft = spielstand.gekauft.includes(produkt.id);
+        const div = document.createElement("div");
+        div.className = "produkt";
+        div.innerHTML = `
           <div>
-            <div class="produkt-icon">
-              ${produkt.icon}
-            </div>
-
-            <div class="produkt-name">
-              ${produkt.name}
-            </div>
-
-            <div class="produkt-preis">
-              🪙 ${produkt.preis}
-            </div>
+            <div class="produkt-icon">${produkt.icon}</div>
+            <div class="produkt-name">${produkt.name}</div>
+            <div class="produkt-preis">🪙 ${produkt.preis}</div>
           </div>
-
-          <button
-            class="kaufen-button"
-            ${gekauft ? "disabled" : ""}
-            onclick="produktKaufen('${produkt.id}')"
-          >
+          <button class="kaufen-button" ${gekauft ? "disabled" : ""} onclick="produktKaufen('${produkt.id}')">
             ${gekauft ? "Gekauft ✓" : "Kaufen"}
           </button>
         `;
-
-        liste.appendChild(produktElement);
+        liste.appendChild(div);
       });
     }
 
-
     function produktKaufen(produktId) {
-      const produkt =
-        produkte.find((eintrag) => {
-          return eintrag.id === produktId;
-        });
-
-      if (!produkt) {
-        return;
-      }
+      const produkt = produkte.find(p => p.id === produktId);
+      if (!produkt) return;
 
       if (spielstand.gekauft.includes(produkt.id)) {
-        meldungZeigen(
-          "Diesen Gegenstand besitzt du schon."
-        );
-
+        meldungZeigen("Diesen Gegenstand besitzt ihr schon.");
         return;
       }
 
       if (spielstand.muenzen < produkt.preis) {
-        meldungZeigen(
-          "Du hast noch nicht genug Münzen. 🪙"
-        );
-
+        meldungZeigen("Ihr habt noch nicht genug Münzen. 🪙");
         return;
       }
 
       spielstand.muenzen -= produkt.preis;
-
       spielstand.gekauft.push(produkt.id);
-
-      meldungZeigen(
-        produkt.icon +
-        " " +
-        produkt.name +
-        " wurde gekauft!"
-      );
-
+      meldungZeigen(produkt.icon + " " + produkt.name + " wurde gekauft!");
       aktualisieren();
     }
 
-
     function inventarErstellen() {
-      const liste =
-        document.getElementById("inventarListe");
-
+      const liste = document.getElementById("inventarListe");
       liste.innerHTML = "";
 
-      const moebelIds = [
-        "sofa",
-        "teppich",
-        "lampe",
-        "pflanze",
-        "hundebett"
-      ];
-
-      const gekaufteMoebel =
-        produkte.filter((produkt) => {
-          return (
-            moebelIds.includes(produkt.id) &&
-            spielstand.gekauft.includes(produkt.id)
-          );
-        });
+      const moebelIds = ["sofa", "teppich", "lampe", "pflanze", "hundebett"];
+      const gekaufteMoebel = produkte.filter(p =>
+        moebelIds.includes(p.id) && spielstand.gekauft.includes(p.id)
+      );
 
       if (gekaufteMoebel.length === 0) {
         liste.innerHTML = `
-          <div
-            style="
-              grid-column: 1 / -1;
-              padding: 13px;
-              text-align: center;
-              background: #f5eff7;
-              border-radius: 17px;
-            "
-          >
-            Noch keine Möbel gekauft.
-            Besuche zuerst den Hundeladen. 🐾
+          <div style="grid-column:1/-1;padding:13px;text-align:center;background:#f5eff7;border-radius:17px;">
+            Noch keine Möbel gekauft. Besucht zuerst den Hundeladen. 🐾
           </div>
         `;
-
         return;
       }
 
-      gekaufteMoebel.forEach((produkt) => {
-        const aufgestellt =
-          spielstand.aufgestellt.includes(produkt.id);
-
-        const button =
-          document.createElement("button");
-
-        button.className =
-          "inventar-button" +
-          (aufgestellt ? " bereits" : "");
-
-        button.innerHTML = `
-          <span>${produkt.icon}</span>
-          ${
-            aufgestellt
-              ? "Entfernen"
-              : "Aufstellen"
-          }
-        `;
-
-        button.onclick = () => {
-          moebelUmschalten(produkt.id);
-        };
-
+      gekaufteMoebel.forEach(produkt => {
+        const aufgestellt = spielstand.aufgestellt.includes(produkt.id);
+        const button = document.createElement("button");
+        button.className = "inventar-button" + (aufgestellt ? " bereits" : "");
+        button.innerHTML = `<span>${produkt.icon}</span>${aufgestellt ? "Entfernen" : "Aufstellen"}`;
+        button.onclick = () => moebelUmschalten(produkt.id);
         liste.appendChild(button);
       });
     }
 
-
     function moebelUmschalten(produktId) {
-      const index =
-        spielstand.aufgestellt.indexOf(produktId);
+      const index = spielstand.aufgestellt.indexOf(produktId);
 
       if (index >= 0) {
         spielstand.aufgestellt.splice(index, 1);
-
-        meldungZeigen(
-          "Das Möbelstück wurde ins Inventar gestellt."
-        );
+        meldungZeigen("Das Möbelstück wurde ins Inventar gestellt.");
       } else {
         spielstand.aufgestellt.push(produktId);
-
-        meldungZeigen(
-          "Das Möbelstück steht jetzt im Wohnzimmer! 🏡"
-        );
+        meldungZeigen("Das Möbelstück steht jetzt im Wohnzimmer! 🏡");
       }
 
       aktualisieren();
     }
 
-
     function wohnzimmerAktualisieren() {
       const zuordnung = {
-        sofa: {
-          platz: "platz-sofa",
-          icon: "🛋️"
-        },
-
-        teppich: {
-          platz: "platz-teppich",
-          icon: "🟪"
-        },
-
-        lampe: {
-          platz: "platz-lampe",
-          icon: "💡"
-        },
-
-        pflanze: {
-          platz: "platz-pflanze",
-          icon: "🪴"
-        },
-
-        hundebett: {
-          platz: "platz-hundebett",
-          icon: "🛏️"
-        }
+        sofa: { platz: "platz-sofa", icon: "🛋️" },
+        teppich: { platz: "platz-teppich", icon: "🟪" },
+        lampe: { platz: "platz-lampe", icon: "💡" },
+        pflanze: { platz: "platz-pflanze", icon: "🪴" },
+        hundebett: { platz: "platz-hundebett", icon: "🛏️" }
       };
 
-      Object.entries(zuordnung).forEach(
-        ([produktId, daten]) => {
-          const platz =
-            document.getElementById(daten.platz);
-
-          const steht =
-            spielstand.aufgestellt.includes(produktId);
-
-          platz.textContent =
-            steht ? daten.icon : "+";
-
-          platz.classList.toggle(
-            "gefuellt",
-            steht
-          );
-        }
-      );
+      Object.entries(zuordnung).forEach(([produktId, daten]) => {
+        const platz = document.getElementById(daten.platz);
+        const steht = spielstand.aufgestellt.includes(produktId);
+        platz.textContent = steht ? daten.icon : "+";
+        platz.classList.toggle("gefuellt", steht);
+      });
     }
-
 
     function gartenAktion(aktion) {
       let text = "";
       let muenzen = 0;
+      const w = spielstand.beduerfnisse;
+      const m = spielstand.mama;
 
       if (aktion === "ball") {
-        spielstand.beduerfnisse.spass =
-          wertBegrenzen(
-            spielstand.beduerfnisse.spass + 14
-          );
-
-        spielstand.beduerfnisse.energie =
-          wertBegrenzen(
-            spielstand.beduerfnisse.energie - 5
-          );
-
-        text =
-          "🎾 Polly jagt begeistert dem Ball hinterher!";
-
+        w.spass = wertBegrenzen(w.spass + 14);
+        w.energie = wertBegrenzen(w.energie - 5);
+        text = "🎾 Polly jagt begeistert dem Ball hinterher!";
         muenzen = 2;
       }
 
       if (aktion === "pool") {
-        spielstand.beduerfnisse.spass =
-          wertBegrenzen(
-            spielstand.beduerfnisse.spass + 12
-          );
-
-        text =
-          "💦 Polly planscht mit Emilia im Hundebecken!";
-
+        w.spass = wertBegrenzen(w.spass + 12);
+        m.familienzeit = wertBegrenzen(m.familienzeit + 5);
+        text = "💦 Emilia und Mama planschen mit Polly.";
         muenzen = 2;
       }
 
       if (aktion === "training") {
-        spielstand.beduerfnisse.spass =
-          wertBegrenzen(
-            spielstand.beduerfnisse.spass + 8
-          );
-
-        spielstand.beduerfnisse.energie =
-          wertBegrenzen(
-            spielstand.beduerfnisse.energie - 7
-          );
-
+        w.spass = wertBegrenzen(w.spass + 8);
+        w.energie = wertBegrenzen(w.energie - 7);
         spielstand.sterne += 1;
-
-        text =
-          "🏆 Polly hat das Training geschafft und erhält einen Stern!";
-
+        text = "🏆 Polly schafft das Training und bekommt einen Stern!";
         muenzen = 4;
       }
 
-      if (aktion === "kuscheln") {
-        spielstand.beduerfnisse.liebe =
-          wertBegrenzen(
-            spielstand.beduerfnisse.liebe + 15
-          );
-
-        spielstand.beduerfnisse.energie =
-          wertBegrenzen(
-            spielstand.beduerfnisse.energie + 5
-          );
-
-        text =
-          "🧺 Emilia und Polly kuscheln gemütlich auf der Decke.";
+      if (aktion === "picknick") {
+        m.familienzeit = wertBegrenzen(m.familienzeit + 18);
+        m.energie = wertBegrenzen(m.energie + 5);
+        w.liebe = wertBegrenzen(w.liebe + 10);
+        text = "🧺 Familienpicknick im Garten. Alle sind glücklich.";
       }
 
       spielstand.muenzen += muenzen;
-
-      if (muenzen > 0) {
-        text +=
-          " +" + muenzen + " Münzen!";
-      }
+      if (muenzen) text += " +" + muenzen + " Münzen!";
 
       meldungZeigen(text);
-
       aktualisieren();
     }
 
-
     function blumeFinden(button, index) {
       if (spielstand.blumen[index]) {
-        meldungZeigen(
-          "Diese Blume hast du schon gefunden. 🌸"
-        );
-
+        meldungZeigen("Diese Blume habt ihr schon gefunden. 🌸");
         return;
       }
 
       spielstand.blumen[index] = true;
-
       spielstand.muenzen += 3;
 
-      const anzahl =
-        spielstand.blumen.filter(Boolean).length;
+      const anzahl = spielstand.blumen.filter(Boolean).length;
 
       if (anzahl === 6) {
         spielstand.sterne += 1;
-
-        meldungZeigen(
-          "🌸 Alle Blumen gefunden! +18 Münzen und 1 Stern!"
-        );
+        meldungZeigen("🌸 Alle Blumen gefunden! +18 Münzen und 1 Stern!");
       } else {
-        meldungZeigen(
-          "Blume gefunden! +3 Münzen 🌷"
-        );
+        meldungZeigen("Blume gefunden! +3 Münzen 🌷");
       }
 
       aktualisieren();
     }
 
-
     function blumenAktualisieren() {
-      const buttons =
-        document.querySelectorAll(".blume");
-
+      const buttons = document.querySelectorAll(".blume");
       let anzahl = 0;
 
-      spielstand.blumen.forEach(
-        (gefunden, index) => {
-          if (gefunden) {
-            anzahl += 1;
-
-            if (buttons[index]) {
-              buttons[index].classList.add(
-                "gefunden"
-              );
-            }
-          } else if (buttons[index]) {
-            buttons[index].classList.remove(
-              "gefunden"
-            );
-          }
+      spielstand.blumen.forEach((gefunden, index) => {
+        if (gefunden) {
+          anzahl += 1;
+          if (buttons[index]) buttons[index].classList.add("gefunden");
+        } else if (buttons[index]) {
+          buttons[index].classList.remove("gefunden");
         }
-      );
+      });
 
-      document.getElementById(
-        "blumenFortschritt"
-      ).textContent =
+      document.getElementById("blumenFortschritt").textContent =
         "Gefunden: " + anzahl + " von 6";
     }
 
-
     function heutigesDatum() {
       const heute = new Date();
-
       return [
         heute.getFullYear(),
         String(heute.getMonth() + 1).padStart(2, "0"),
@@ -2349,97 +1593,53 @@
       ].join("-");
     }
 
-
     function tagesgeschenkHolen() {
       const heute = heutigesDatum();
 
       if (spielstand.tagesgeschenkDatum === heute) {
-        meldungZeigen(
-          "Dein heutiges Geschenk hast du schon geöffnet. 🎁"
-        );
-
+        meldungZeigen("Das heutige Geschenk wurde schon geöffnet. 🎁");
         return;
       }
 
       spielstand.tagesgeschenkDatum = heute;
-
       spielstand.muenzen += 25;
-
-      meldungZeigen(
-        "🎁 Du bekommst 25 Münzen!"
-      );
-
+      meldungZeigen("🎁 Ihr bekommt 25 Münzen!");
       aktualisieren();
     }
-
 
     function tagesgeschenkAktualisieren() {
       const heute = heutigesDatum();
-
-      const schonGeholt =
-        spielstand.tagesgeschenkDatum === heute;
-
-      const button =
-        document.getElementById("geschenkButton");
-
-      const text =
-        document.getElementById("geschenkText");
+      const schonGeholt = spielstand.tagesgeschenkDatum === heute;
+      const button = document.getElementById("geschenkButton");
+      const text = document.getElementById("geschenkText");
 
       button.disabled = schonGeholt;
-
-      button.textContent =
-        schonGeholt
-          ? "Heute schon geöffnet ✓"
-          : "Geschenk öffnen";
-
-      text.textContent =
-        schonGeholt
-          ? "Morgen wartet ein neues Geschenk auf dich."
-          : "Hole dir heute 25 Münzen!";
+      button.textContent = schonGeholt ? "Heute schon geöffnet ✓" : "Geschenk öffnen";
+      text.textContent = schonGeholt
+        ? "Morgen wartet ein neues Geschenk auf euch."
+        : "Holt euch heute 25 Münzen!";
     }
-
 
     function meldungZeigen(text) {
-      const meldung =
-        document.getElementById("meldung");
-
+      const meldung = document.getElementById("meldung");
       meldung.textContent = text;
-
       meldung.classList.add("sichtbar");
-
       clearTimeout(meldungsZeitgeber);
-
-      meldungsZeitgeber = setTimeout(() => {
-        meldung.classList.remove("sichtbar");
-      }, 2700);
+      meldungsZeitgeber = setTimeout(() => meldung.classList.remove("sichtbar"), 2700);
     }
-
 
     function spielZuruecksetzen() {
-      const wirklich =
-        confirm(
-          "Möchtest du wirklich alle Münzen, Möbel und Fortschritte zurücksetzen?"
-        );
-
-      if (!wirklich) {
-        return;
-      }
-
-      localStorage.removeItem(
-        "emiliaPollySpielstand"
+      const wirklich = confirm(
+        "Möchtet ihr wirklich alle Münzen, Möbel und Fortschritte zurücksetzen?"
       );
 
-      spielstand = JSON.parse(
-        JSON.stringify(startSpielstand)
-      );
+      if (!wirklich) return;
 
-      meldungZeigen(
-        "Der Spielstand wurde zurückgesetzt."
-      );
-
+      localStorage.removeItem("emiliaMamaPollySpielstand");
+      spielstand = JSON.parse(JSON.stringify(startSpielstand));
+      meldungZeigen("Der Spielstand wurde zurückgesetzt.");
       aktualisieren();
     }
-
 
     aktualisieren();
   </script>
