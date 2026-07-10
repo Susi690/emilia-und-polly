@@ -2,32 +2,84 @@
 <html lang="de">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  >
+
+  <meta name="theme-color" content="#f6c9ed">
 
   <title>Emilia & Polly – Unser Traumhaus</title>
 
   <style>
+    :root {
+      --rosa: #ed70b4;
+      --rosa-hell: #ffd9ef;
+      --lila: #a653cf;
+      --lila-dunkel: #663d75;
+      --lila-hell: #e6d6ff;
+      --weiss: #ffffff;
+      --gruen: #a9e68d;
+      --gruen-dunkel: #5d9a55;
+      --blau: #bceaff;
+      --gelb: #ffd965;
+      --rot: #ef6969;
+      --text: #5e3d69;
+      --schatten: 0 10px 25px rgba(89, 51, 105, 0.18);
+    }
+
     * {
       box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      min-height: 100%;
+      background: #f7d8f5;
     }
 
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(#ffd8f4, #dcd2ff);
-      color: #5c3d69;
+      min-height: 100dvh;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, #fff0fa, transparent 28%),
+        radial-gradient(circle at 85% 20%, #e6e0ff, transparent 30%),
+        linear-gradient(160deg, #ffd7ef, #ddd5ff);
+      overflow-x: hidden;
     }
 
     button {
-      font-family: inherit;
+      font: inherit;
+      color: inherit;
       cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .versteckt {
+      display: none !important;
     }
 
     .seite {
       display: none;
       min-height: 100vh;
-      padding: 24px 18px;
+      min-height: 100dvh;
+      padding:
+        max(18px, env(safe-area-inset-top))
+        16px
+        max(24px, env(safe-area-inset-bottom));
     }
 
     .seite.aktiv {
@@ -35,10 +87,8 @@
     }
 
     #startseite {
-      display: none;
       align-items: center;
       justify-content: center;
-      text-align: center;
     }
 
     #startseite.aktiv {
@@ -47,176 +97,882 @@
 
     .startkarte {
       width: 100%;
-      max-width: 430px;
-      background: rgba(255, 255, 255, 0.92);
-      padding: 34px 22px;
-      border-radius: 30px;
-      box-shadow: 0 14px 35px rgba(111, 65, 130, 0.22);
-      border: 4px solid white;
+      max-width: 460px;
+      padding: 36px 22px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.94);
+      border: 5px solid rgba(255, 255, 255, 0.9);
+      border-radius: 34px;
+      box-shadow: var(--schatten);
     }
 
-    .logo {
-      font-size: 76px;
+    .start-figuren {
+      font-size: clamp(62px, 18vw, 90px);
+      line-height: 1.2;
       margin-bottom: 12px;
+      animation: schweben 2.8s ease-in-out infinite;
     }
 
-    h1 {
+    @keyframes schweben {
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .startkarte h1 {
       margin: 0;
-      font-size: 34px;
-      color: #9a4ec0;
+      color: var(--lila);
+      font-size: clamp(34px, 9vw, 47px);
     }
 
-    .titel-klein {
-      font-size: 22px;
-      font-weight: bold;
-      color: #e16aa5;
-      margin-top: 5px;
+    .startkarte h2 {
+      margin: 6px 0 22px;
+      color: var(--rosa);
+      font-size: clamp(24px, 7vw, 31px);
     }
 
-    .beschreibung {
+    .startkarte p {
+      margin: 0 auto 26px;
+      max-width: 360px;
+      font-size: 18px;
       line-height: 1.5;
-      font-size: 17px;
-      margin: 22px 0;
     }
 
     .hauptbutton {
-      border: none;
-      background: linear-gradient(135deg, #b75de0, #ec6baa);
-      color: white;
-      font-size: 21px;
-      font-weight: bold;
+      border: 0;
       padding: 16px 34px;
+      color: white;
+      font-size: 22px;
+      font-weight: 800;
       border-radius: 999px;
-      box-shadow: 0 8px 18px rgba(183, 93, 224, 0.3);
+      background: linear-gradient(135deg, var(--lila), var(--rosa));
+      box-shadow: 0 9px 20px rgba(166, 83, 207, 0.28);
     }
 
-    .hauptbutton:active {
-      transform: scale(0.97);
+    .kleiner-hinweis {
+      margin-top: 20px;
+      font-size: 13px;
+      opacity: 0.75;
+    }
+
+    .app-bereich {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
     }
 
     .kopfzeile {
-      max-width: 600px;
-      margin: 0 auto 20px;
-      background: rgba(255, 255, 255, 0.92);
-      border-radius: 22px;
-      padding: 15px 18px;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      box-shadow: 0 8px 20px rgba(111, 65, 130, 0.16);
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+      padding: 13px 16px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 3px solid rgba(255, 255, 255, 0.8);
+      border-radius: 24px;
+      box-shadow: var(--schatten);
+      backdrop-filter: blur(10px);
     }
 
-    .kopfzeile h2 {
-      margin: 0;
+    .kopf-links {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .zurueck-button {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border: 0;
+      border-radius: 50%;
+      background: var(--lila-hell);
       font-size: 22px;
-      color: #9149b3;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .zurueck-button.sichtbar {
+      display: block;
+    }
+
+    .seitentitel {
+      margin: 0;
+      font-size: clamp(21px, 6vw, 29px);
+      color: var(--lila);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .waehrung {
-      font-weight: bold;
+      display: flex;
+      gap: 10px;
+      font-weight: 800;
+      white-space: nowrap;
       font-size: 17px;
     }
 
-    .welt {
-      max-width: 600px;
-      margin: 0 auto;
-      background: linear-gradient(#bdeaff 0 35%, #a9e58f 35% 100%);
-      min-height: 650px;
-      border-radius: 30px;
-      padding: 22px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 14px 35px rgba(73, 102, 76, 0.25);
+    .anzeige-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 9px;
+      border-radius: 14px;
+      background: #fff7d5;
+    }
+
+    .anzeige-chip.muenzen {
+      background: #ece9f2;
+    }
+
+    .spielansicht {
+      display: none;
+    }
+
+    .spielansicht.aktiv {
+      display: block;
+    }
+
+    .karte {
+      padding: 18px;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 28px;
+      box-shadow: var(--schatten);
+    }
+
+    .weltkarte {
+      min-height: 700px;
+      padding: 20px;
       border: 5px solid white;
+      border-radius: 34px;
+      background:
+        linear-gradient(
+          to bottom,
+          var(--blau) 0%,
+          var(--blau) 34%,
+          var(--gruen) 34%,
+          var(--gruen) 100%
+        );
+      box-shadow: var(--schatten);
+      overflow: hidden;
+    }
+
+    .himmel {
+      min-height: 190px;
+      text-align: center;
+    }
+
+    .sonne {
+      text-align: right;
+      font-size: 48px;
+      animation: drehen 12s linear infinite;
+      transform-origin: center;
+    }
+
+    @keyframes drehen {
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     .wolken {
-      text-align: center;
-      font-size: 44px;
-      letter-spacing: 25px;
-      margin-bottom: 12px;
+      font-size: 42px;
+      display: flex;
+      justify-content: space-around;
+      margin-top: -25px;
     }
 
-    .figur {
-      text-align: center;
-      font-size: 60px;
-      margin-bottom: 12px;
+    .welt-figuren {
+      margin-top: 25px;
+      font-size: 66px;
     }
 
-    .willkommen {
+    .willkommensschild {
+      margin: 4px auto 18px;
+      padding: 13px;
+      max-width: 570px;
       text-align: center;
-      background: rgba(255, 255, 255, 0.88);
-      border-radius: 18px;
-      padding: 11px;
-      margin-bottom: 22px;
-      font-weight: bold;
+      font-size: 19px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.93);
+      border-radius: 22px;
     }
 
-    .orte {
+    .orte-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 15px;
     }
 
-    .ort {
-      border: none;
-      min-height: 125px;
-      border-radius: 24px;
+    .ort-button {
+      min-height: 142px;
+      padding: 14px 8px;
+      border: 0;
+      border-radius: 28px;
       background: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 7px 15px rgba(75, 102, 74, 0.18);
-      color: #5c3d69;
+      box-shadow: 0 7px 14px rgba(60, 102, 59, 0.15);
       font-size: 17px;
-      font-weight: bold;
-      padding: 12px;
+      font-weight: 800;
     }
 
-    .ort:active {
-      transform: scale(0.97);
-    }
-
-    .ort-emoji {
+    .ort-icon {
       display: block;
-      font-size: 48px;
-      margin-bottom: 8px;
+      margin-bottom: 9px;
+      font-size: 54px;
     }
 
-    .infofenster {
-      display: none;
-      max-width: 600px;
-      margin: 18px auto 0;
+    .ort-button.gesperrt {
+      filter: grayscale(0.75);
+      opacity: 0.72;
+    }
+
+    .bereich-ueberschrift {
+      margin: 2px 0 15px;
+      text-align: center;
+      color: var(--lila);
+      font-size: 27px;
+    }
+
+    .bereich-text {
+      margin-top: -5px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    .haus-aussen {
+      min-height: 630px;
+      padding: 20px;
+      border: 5px solid white;
+      border-radius: 34px;
+      background:
+        linear-gradient(
+          to bottom,
+          #bdeaff 0%,
+          #bdeaff 34%,
+          #9cdd83 34%,
+          #9cdd83 100%
+        );
+      box-shadow: var(--schatten);
+    }
+
+    .haus-emoji {
+      margin: 25px 0 14px;
+      text-align: center;
+      font-size: 125px;
+    }
+
+    .raum-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px;
+    }
+
+    .raum-button {
+      min-height: 116px;
+      padding: 12px;
+      border: 0;
+      border-radius: 24px;
+      background: white;
+      font-size: 16px;
+      font-weight: 800;
+      box-shadow: 0 6px 14px rgba(69, 93, 65, 0.18);
+    }
+
+    .raum-button span {
+      display: block;
+      margin-bottom: 5px;
+      font-size: 43px;
+    }
+
+    .raum-button.gesperrt {
+      opacity: 0.62;
+      filter: grayscale(0.7);
+    }
+
+    .wohnzimmer {
+      position: relative;
+      min-height: 610px;
+      overflow: hidden;
+      border: 5px solid white;
+      border-radius: 34px;
+      background:
+        linear-gradient(
+          to bottom,
+          #fff1d9 0%,
+          #fff1d9 72%,
+          #c89065 72%,
+          #c89065 100%
+        );
+      box-shadow: var(--schatten);
+    }
+
+    .raum-wand {
+      position: relative;
+      min-height: 430px;
+      padding: 18px;
+    }
+
+    .raum-fenster {
+      width: 140px;
+      height: 115px;
+      margin: 4px auto 0;
+      border: 8px solid white;
+      border-radius: 8px;
+      background:
+        linear-gradient(
+          to bottom,
+          #9ee1ff 0%,
+          #9ee1ff 65%,
+          #94d87b 65%,
+          #94d87b 100%
+        );
+      box-shadow: 0 5px 12px rgba(72, 64, 50, 0.18);
+    }
+
+    .raum-name {
+      margin: 15px 0 6px;
+      text-align: center;
+      font-size: 25px;
+      font-weight: 900;
+      color: var(--lila);
+    }
+
+    .raum-hinweis {
+      margin: 0 auto 10px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .moebel-platz {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px dashed rgba(110, 80, 120, 0.25);
+      border-radius: 18px;
+      font-size: 65px;
+      transition: 0.25s ease;
+    }
+
+    .moebel-platz.gefuellt {
+      border-color: transparent;
+      background: transparent;
+    }
+
+    #platz-sofa {
+      left: 50%;
+      bottom: 35px;
+      width: 210px;
+      height: 115px;
+      transform: translateX(-50%);
+      font-size: 95px;
+    }
+
+    #platz-lampe {
+      left: 18px;
+      bottom: 75px;
+      width: 85px;
+      height: 135px;
+      font-size: 82px;
+    }
+
+    #platz-pflanze {
+      right: 18px;
+      bottom: 72px;
+      width: 90px;
+      height: 120px;
+      font-size: 77px;
+    }
+
+    #platz-teppich {
+      left: 50%;
+      bottom: -135px;
+      width: 240px;
+      height: 165px;
+      transform: translateX(-50%);
+      font-size: 105px;
+    }
+
+    #platz-hundebett {
+      right: 12px;
+      bottom: -145px;
+      width: 120px;
+      height: 115px;
+      font-size: 77px;
+    }
+
+    .polly-im-zimmer {
+      position: absolute;
+      left: 18px;
+      bottom: -130px;
+      font-size: 75px;
+      animation: pollyWackelt 2.4s ease-in-out infinite;
+    }
+
+    @keyframes pollyWackelt {
+      0%,
+      100% {
+        transform: rotate(-2deg);
+      }
+
+      50% {
+        transform: rotate(3deg) translateY(-4px);
+      }
+    }
+
+    .einrichten-leiste {
+      position: relative;
+      z-index: 5;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.95);
+      border-top: 4px solid white;
+    }
+
+    .einrichten-leiste h3 {
+      margin: 0 0 10px;
+      text-align: center;
+      color: var(--lila);
+    }
+
+    .inventar-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .inventar-button {
+      min-height: 75px;
+      padding: 8px;
+      border: 0;
+      border-radius: 17px;
+      background: var(--lila-hell);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .inventar-button span {
+      display: block;
+      font-size: 32px;
+    }
+
+    .inventar-button.bereits {
+      background: #d8f5ce;
+    }
+
+    .polly-bereich {
+      padding: 18px;
+      border: 5px solid white;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at center, #fff7fd, #eadcff);
+      box-shadow: var(--schatten);
+    }
+
+    .polly-gross {
+      margin: 8px 0 4px;
+      text-align: center;
+      font-size: 135px;
+      animation: atmen 2.8s ease-in-out infinite;
+    }
+
+    @keyframes atmen {
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.035);
+      }
+    }
+
+    .polly-spruch {
+      min-height: 52px;
+      margin: 7px auto 18px;
+      padding: 12px;
+      max-width: 520px;
+      text-align: center;
+      font-weight: 700;
+      line-height: 1.4;
+      background: white;
+      border-radius: 20px;
+    }
+
+    .beduerfnisse {
+      display: grid;
+      gap: 12px;
+    }
+
+    .beduerfnis {
+      padding: 12px;
+      background: white;
+      border-radius: 18px;
+    }
+
+    .beduerfnis-kopf {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 7px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .balken {
+      height: 16px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #eee7f1;
+    }
+
+    .balken-fuellung {
+      height: 100%;
+      width: 50%;
+      border-radius: inherit;
+      transition: width 0.4s ease;
+      background: linear-gradient(90deg, var(--rosa), var(--lila));
+    }
+
+    .aktions-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+      margin-top: 17px;
+    }
+
+    .aktion-button {
+      min-height: 72px;
+      padding: 10px;
+      border: 0;
+      border-radius: 20px;
+      color: white;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--lila), var(--rosa));
+      box-shadow: 0 5px 12px rgba(125, 77, 145, 0.18);
+    }
+
+    .aktion-button span {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 28px;
+    }
+
+    .laden {
+      padding: 18px;
+      border: 5px solid white;
+      border-radius: 34px;
+      background:
+        linear-gradient(to bottom, #ffe3f4, #eadfff);
+      box-shadow: var(--schatten);
+    }
+
+    .verkaeufer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 17px;
+      padding: 13px;
+      background: white;
+      border-radius: 21px;
+    }
+
+    .verkaeufer-figur {
+      font-size: 57px;
+    }
+
+    .verkaeufer-text {
+      line-height: 1.4;
+    }
+
+    .verkaeufer-text strong {
+      color: var(--lila);
+    }
+
+    .produkt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .produkt {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 175px;
+      padding: 14px 10px;
+      text-align: center;
+      background: white;
+      border-radius: 23px;
+      box-shadow: 0 5px 13px rgba(88, 59, 98, 0.12);
+    }
+
+    .produkt-icon {
+      font-size: 55px;
+    }
+
+    .produkt-name {
+      margin: 7px 0 3px;
+      font-weight: 900;
+    }
+
+    .produkt-preis {
+      margin-bottom: 9px;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .kaufen-button {
+      border: 0;
+      padding: 10px 8px;
+      color: white;
+      font-weight: 900;
+      border-radius: 14px;
+      background: var(--lila);
+    }
+
+    .kaufen-button:disabled {
+      color: #7e7480;
+      background: #ddd8df;
+      cursor: default;
+    }
+
+    .garten {
+      min-height: 690px;
+      padding: 19px;
+      border: 5px solid white;
+      border-radius: 34px;
+      background:
+        linear-gradient(to bottom, #bcecff 0%, #bcecff 26%, #9de185 26%, #9de185 100%);
+      box-shadow: var(--schatten);
+    }
+
+    .garten-szene {
+      text-align: center;
+    }
+
+    .garten-baeume {
+      display: flex;
+      justify-content: space-between;
+      font-size: 65px;
+    }
+
+    .pool {
+      margin: 20px auto;
+      padding: 17px;
+      max-width: 430px;
+      border: 8px solid white;
+      border-radius: 44%;
+      background: #65c7f3;
+      font-size: 70px;
+      box-shadow: inset 0 0 20px rgba(44, 122, 162, 0.28);
+    }
+
+    .garten-polly {
+      margin: 8px 0 18px;
+      font-size: 88px;
+    }
+
+    .garten-aktionen {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .garten-button {
+      min-height: 85px;
+      padding: 10px;
+      border: 0;
+      border-radius: 20px;
+      background: white;
+      font-weight: 900;
+    }
+
+    .garten-button span {
+      display: block;
+      font-size: 36px;
+      margin-bottom: 4px;
+    }
+
+    .park {
+      min-height: 670px;
+      padding: 19px;
+      border: 5px solid white;
+      border-radius: 34px;
+      background:
+        linear-gradient(to bottom, #bdeaff 0%, #bdeaff 25%, #a5e38b 25%, #a5e38b 100%);
+      box-shadow: var(--schatten);
+    }
+
+    .park-kulisse {
+      text-align: center;
+      font-size: 65px;
+      letter-spacing: 6px;
+    }
+
+    .park-figuren {
+      margin: 15px 0;
+      text-align: center;
+      font-size: 82px;
+    }
+
+    .park-aufgabe {
+      padding: 16px;
+      text-align: center;
       background: white;
       border-radius: 22px;
-      padding: 18px;
+    }
+
+    .park-aufgabe h3 {
+      margin: 0 0 8px;
+      color: var(--lila);
+    }
+
+    .blumenfeld {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 17px;
+    }
+
+    .blume {
+      min-height: 82px;
+      border: 0;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.88);
+      font-size: 42px;
+    }
+
+    .blume.gefunden {
+      opacity: 0.32;
+      transform: scale(0.85);
+    }
+
+    .tagesgeschenk {
+      margin-top: 15px;
+      padding: 16px;
       text-align: center;
-      box-shadow: 0 8px 20px rgba(111, 65, 130, 0.16);
+      background: linear-gradient(135deg, #fff6ba, #ffd8ed);
+      border-radius: 23px;
+      box-shadow: var(--schatten);
     }
 
-    .infofenster.aktiv {
-      display: block;
+    .geschenk-icon {
+      font-size: 59px;
     }
 
-    .kleiner-button {
-      margin-top: 12px;
-      border: none;
-      background: #a65bc6;
+    .geschenk-button {
+      margin-top: 9px;
+      padding: 11px 19px;
+      border: 0;
       color: white;
-      padding: 11px 18px;
+      font-weight: 900;
       border-radius: 999px;
-      font-weight: bold;
+      background: var(--rosa);
     }
 
-    @media (max-width: 420px) {
-      h1 {
-        font-size: 30px;
+    .geschenk-button:disabled {
+      background: #bbb5bd;
+    }
+
+    .meldung {
+      position: fixed;
+      left: 50%;
+      bottom: max(22px, env(safe-area-inset-bottom));
+      z-index: 100;
+      width: min(88%, 430px);
+      padding: 14px 17px;
+      text-align: center;
+      color: white;
+      font-weight: 800;
+      line-height: 1.4;
+      border-radius: 19px;
+      background: rgba(79, 45, 89, 0.94);
+      box-shadow: 0 10px 25px rgba(45, 25, 50, 0.3);
+      transform: translate(-50%, 140%);
+      transition: transform 0.3s ease;
+    }
+
+    .meldung.sichtbar {
+      transform: translate(-50%, 0);
+    }
+
+    .reset-bereich {
+      margin-top: 18px;
+      text-align: center;
+    }
+
+    .reset-button {
+      border: 0;
+      padding: 9px 14px;
+      color: #735e78;
+      font-size: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    @media (max-width: 430px) {
+      .seite {
+        padding-left: 11px;
+        padding-right: 11px;
       }
 
-      .welt {
-        min-height: 610px;
+      .kopfzeile {
+        padding: 11px 12px;
       }
 
-      .ort {
-        min-height: 115px;
+      .waehrung {
+        gap: 5px;
         font-size: 15px;
+      }
+
+      .anzeige-chip {
+        padding: 6px 7px;
+      }
+
+      .weltkarte,
+      .haus-aussen,
+      .wohnzimmer,
+      .polly-bereich,
+      .laden,
+      .garten,
+      .park {
+        border-width: 4px;
+      }
+
+      .weltkarte {
+        min-height: 640px;
+        padding: 14px;
+      }
+
+      .ort-button {
+        min-height: 126px;
+      }
+
+      .ort-icon {
+        font-size: 48px;
+      }
+
+      .raum-wand {
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+
+      #platz-sofa {
+        width: 185px;
+      }
+
+      .inventar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
   </style>
@@ -224,108 +980,1468 @@
 
 <body>
 
+  <!-- STARTSEITE -->
+
   <section id="startseite" class="seite aktiv">
+
     <div class="startkarte">
 
-      <div class="logo">👧🏻 🐶 🏡</div>
+      <div class="start-figuren">
+        👧🏻 🐶 🏡
+      </div>
 
       <h1>Emilia & Polly</h1>
 
-      <div class="titel-klein">
-        Unser Traumhaus
-      </div>
+      <h2>Unser Traumhaus</h2>
 
-      <p class="beschreibung">
-        Baue euer Zuhause, kümmere dich um Polly
-        und erlebt zusammen gemütliche Abenteuer.
+      <p>
+        Baue euer Zuhause, kümmere dich um Polly,
+        kaufe schöne Dinge und erlebt zusammen
+        kleine Abenteuer.
       </p>
 
       <button class="hauptbutton" onclick="spielStarten()">
-        ▶ Spielen
+        ▶️ Spielen
       </button>
 
-    </div>
-  </section>
-
-  <section id="spielwelt" class="seite">
-
-    <div class="kopfzeile">
-      <h2>Polly-Welt</h2>
-
-      <div class="waehrung">
-        ⭐ 0 &nbsp; 🪙 100
-      </div>
-    </div>
-
-    <div class="welt">
-
-      <div class="wolken">☁️ ☁️</div>
-
-      <div class="figur">
-        👧🏻 🐶
+      <div class="kleiner-hinweis">
+        Dein Spielstand wird automatisch gespeichert.
       </div>
 
-      <div class="willkommen">
-        Willkommen in eurer neuen Spielwelt!
-      </div>
-
-      <div class="orte">
-
-        <button class="ort" onclick="ortAnzeigen('haus')">
-          <span class="ort-emoji">🏡</span>
-          Traumhaus
-        </button>
-
-        <button class="ort" onclick="ortAnzeigen('garten')">
-          <span class="ort-emoji">🌳</span>
-          Garten
-        </button>
-
-        <button class="ort" onclick="ortAnzeigen('hundeladen')">
-          <span class="ort-emoji">🐾</span>
-          Hundeladen
-        </button>
-
-        <button class="ort" onclick="ortAnzeigen('park')">
-          <span class="ort-emoji">🛝</span>
-          Park
-        </button>
-
-      </div>
-
-    </div>
-
-    <div id="infofenster" class="infofenster">
-      <div id="infotext"></div>
-
-      <button class="kleiner-button" onclick="fensterSchliessen()">
-        Schließen
-      </button>
     </div>
 
   </section>
+
+
+  <!-- HAUPTSPIEL -->
+
+  <section id="hauptspiel" class="seite">
+
+    <div class="app-bereich">
+
+      <header class="kopfzeile">
+
+        <div class="kopf-links">
+
+          <button
+            id="zurueckButton"
+            class="zurueck-button"
+            onclick="zurWelt()"
+            aria-label="Zurück zur Polly-Welt"
+          >
+            ←
+          </button>
+
+          <h1 id="seitentitel" class="seitentitel">
+            Polly-Welt
+          </h1>
+
+        </div>
+
+        <div class="waehrung">
+
+          <span class="anzeige-chip">
+            ⭐ <span id="sterneAnzeige">0</span>
+          </span>
+
+          <span class="anzeige-chip muenzen">
+            🪙 <span id="muenzenAnzeige">100</span>
+          </span>
+
+        </div>
+
+      </header>
+
+
+      <!-- WELTKARTE -->
+
+      <main id="weltAnsicht" class="spielansicht aktiv">
+
+        <div class="weltkarte">
+
+          <div class="himmel">
+
+            <div class="sonne">
+              ☀️
+            </div>
+
+            <div class="wolken">
+              <span>☁️</span>
+              <span>☁️</span>
+            </div>
+
+            <div class="welt-figuren">
+              👧🏻 🐶
+            </div>
+
+          </div>
+
+          <div class="willkommensschild">
+            Willkommen in eurer neuen Spielwelt!
+          </div>
+
+          <div class="orte-grid">
+
+            <button
+              class="ort-button"
+              onclick="ansichtOeffnen('hausAnsicht', 'Traumhaus')"
+            >
+              <span class="ort-icon">🏡</span>
+              Traumhaus
+            </button>
+
+            <button
+              class="ort-button"
+              onclick="ansichtOeffnen('pollyAnsicht', 'Polly')"
+            >
+              <span class="ort-icon">🐶</span>
+              Polly
+            </button>
+
+            <button
+              class="ort-button"
+              onclick="ansichtOeffnen('ladenAnsicht', 'Hundeladen')"
+            >
+              <span class="ort-icon">🐾</span>
+              Hundeladen
+            </button>
+
+            <button
+              class="ort-button"
+              onclick="ansichtOeffnen('gartenAnsicht', 'Garten')"
+            >
+              <span class="ort-icon">🌳</span>
+              Garten
+            </button>
+
+            <button
+              class="ort-button"
+              onclick="ansichtOeffnen('parkAnsicht', 'Park')"
+            >
+              <span class="ort-icon">🛝</span>
+              Park
+            </button>
+
+            <button
+              class="ort-button gesperrt"
+              onclick="meldungZeigen('🔒 Der Modeladen wird später eröffnet.')"
+            >
+              <span class="ort-icon">👗</span>
+              Modeladen
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <div class="tagesgeschenk">
+
+          <div class="geschenk-icon">
+            🎁
+          </div>
+
+          <strong>Tägliches Geschenk</strong>
+
+          <p id="geschenkText">
+            Hole dir heute 25 Münzen!
+          </p>
+
+          <button
+            id="geschenkButton"
+            class="geschenk-button"
+            onclick="tagesgeschenkHolen()"
+          >
+            Geschenk öffnen
+          </button>
+
+        </div>
+
+
+        <div class="reset-bereich">
+
+          <button
+            class="reset-button"
+            onclick="spielZuruecksetzen()"
+          >
+            Spielstand zurücksetzen
+          </button>
+
+        </div>
+
+      </main>
+
+
+      <!-- HAUSÜBERSICHT -->
+
+      <main id="hausAnsicht" class="spielansicht">
+
+        <div class="haus-aussen">
+
+          <h2 class="bereich-ueberschrift">
+            Unser Traumhaus
+          </h2>
+
+          <p class="bereich-text">
+            Wähle einen Raum aus.
+          </p>
+
+          <div class="haus-emoji">
+            🏡
+          </div>
+
+          <div class="raum-grid">
+
+            <button
+              class="raum-button"
+              onclick="ansichtOeffnen('wohnzimmerAnsicht', 'Wohnzimmer')"
+            >
+              <span>🛋️</span>
+              Wohnzimmer
+            </button>
+
+            <button
+              class="raum-button gesperrt"
+              onclick="meldungZeigen('🔒 Die Küche wird mit 5 Sternen freigeschaltet.')"
+            >
+              <span>🍳</span>
+              Küche
+            </button>
+
+            <button
+              class="raum-button gesperrt"
+              onclick="meldungZeigen('🔒 Emilias Schlafzimmer wird später eingerichtet.')"
+            >
+              <span>🛏️</span>
+              Emilias Zimmer
+            </button>
+
+            <button
+              class="raum-button gesperrt"
+              onclick="meldungZeigen('🔒 Pollys Hundezimmer ist noch nicht fertig.')"
+            >
+              <span>🐾</span>
+              Hundezimmer
+            </button>
+
+            <button
+              class="raum-button gesperrt"
+              onclick="meldungZeigen('🔒 Das Badezimmer kommt bald dazu.')"
+            >
+              <span>🛁</span>
+              Badezimmer
+            </button>
+
+            <button
+              class="raum-button gesperrt"
+              onclick="meldungZeigen('🔒 Das Traumzimmer wird später freigeschaltet.')"
+            >
+              <span>✨</span>
+              Traumzimmer
+            </button>
+
+          </div>
+
+        </div>
+
+      </main>
+
+
+      <!-- WOHNZIMMER -->
+
+      <main id="wohnzimmerAnsicht" class="spielansicht">
+
+        <div class="wohnzimmer">
+
+          <div class="raum-wand">
+
+            <div class="raum-fenster"></div>
+
+            <div class="raum-name">
+              Wohnzimmer
+            </div>
+
+            <p class="raum-hinweis">
+              Kaufe Möbel im Hundeladen und stelle sie hier auf.
+            </p>
+
+            <div id="platz-sofa" class="moebel-platz">
+              +
+            </div>
+
+            <div id="platz-lampe" class="moebel-platz">
+              +
+            </div>
+
+            <div id="platz-pflanze" class="moebel-platz">
+              +
+            </div>
+
+            <div id="platz-teppich" class="moebel-platz">
+              +
+            </div>
+
+            <div id="platz-hundebett" class="moebel-platz">
+              +
+            </div>
+
+            <div class="polly-im-zimmer">
+              🐶
+            </div>
+
+          </div>
+
+          <div class="einrichten-leiste">
+
+            <h3>
+              Meine Möbel
+            </h3>
+
+            <div id="inventarListe" class="inventar-grid">
+            </div>
+
+          </div>
+
+        </div>
+
+      </main>
+
+
+      <!-- POLLY -->
+
+      <main id="pollyAnsicht" class="spielansicht">
+
+        <div class="polly-bereich">
+
+          <h2 class="bereich-ueberschrift">
+            Kümmere dich um Polly
+          </h2>
+
+          <div class="polly-gross">
+            🐶
+          </div>
+
+          <div id="pollySpruch" class="polly-spruch">
+            Polly freut sich, dich zu sehen! 💜
+          </div>
+
+          <div class="beduerfnisse">
+
+            <div class="beduerfnis">
+
+              <div class="beduerfnis-kopf">
+                <span>🍖 Hunger</span>
+                <span id="hungerWert">75</span>
+              </div>
+
+              <div class="balken">
+                <div id="hungerBalken" class="balken-fuellung"></div>
+              </div>
+
+            </div>
+
+            <div class="beduerfnis">
+
+              <div class="beduerfnis-kopf">
+                <span>🎾 Spaß</span>
+                <span id="spassWert">70</span>
+              </div>
+
+              <div class="balken">
+                <div id="spassBalken" class="balken-fuellung"></div>
+              </div>
+
+            </div>
+
+            <div class="beduerfnis">
+
+              <div class="beduerfnis-kopf">
+                <span>💜 Liebe</span>
+                <span id="liebeWert">80</span>
+              </div>
+
+              <div class="balken">
+                <div id="liebeBalken" class="balken-fuellung"></div>
+              </div>
+
+            </div>
+
+            <div class="beduerfnis">
+
+              <div class="beduerfnis-kopf">
+                <span>🌙 Energie</span>
+                <span id="energieWert">65</span>
+              </div>
+
+              <div class="balken">
+                <div id="energieBalken" class="balken-fuellung"></div>
+              </div>
+
+            </div>
+
+          </div>
+
+          <div class="aktions-grid">
+
+            <button
+              class="aktion-button"
+              onclick="pollyAktion('fuettern')"
+            >
+              <span>🍖</span>
+              Füttern
+            </button>
+
+            <button
+              class="aktion-button"
+              onclick="pollyAktion('spielen')"
+            >
+              <span>🎾</span>
+              Spielen
+            </button>
+
+            <button
+              class="aktion-button"
+              onclick="pollyAktion('streicheln')"
+            >
+              <span>💜</span>
+              Streicheln
+            </button>
+
+            <button
+              class="aktion-button"
+              onclick="pollyAktion('schlafen')"
+            >
+              <span>🌙</span>
+              Schlafen
+            </button>
+
+          </div>
+
+        </div>
+
+      </main>
+
+
+      <!-- HUNDELADEN -->
+
+      <main id="ladenAnsicht" class="spielansicht">
+
+        <div class="laden">
+
+          <h2 class="bereich-ueberschrift">
+            Hundeladen
+          </h2>
+
+          <div class="verkaeufer">
+
+            <div class="verkaeufer-figur">
+              👨🏻
+            </div>
+
+            <div class="verkaeufer-text">
+
+              <strong>Ben:</strong><br>
+
+              Hallo Emilia! Hier findest du schöne Dinge
+              für Polly und euer Wohnzimmer.
+
+            </div>
+
+          </div>
+
+          <div id="produktListe" class="produkt-grid">
+          </div>
+
+        </div>
+
+      </main>
+
+
+      <!-- GARTEN -->
+
+      <main id="gartenAnsicht" class="spielansicht">
+
+        <div class="garten">
+
+          <h2 class="bereich-ueberschrift">
+            Garten
+          </h2>
+
+          <div class="garten-szene">
+
+            <div class="garten-baeume">
+              <span>🌳</span>
+              <span>🌳</span>
+            </div>
+
+            <div class="pool">
+              🛟 💦
+            </div>
+
+            <div class="garten-polly">
+              👧🏻 🐶
+            </div>
+
+          </div>
+
+          <div class="garten-aktionen">
+
+            <button
+              class="garten-button"
+              onclick="gartenAktion('ball')"
+            >
+              <span>🎾</span>
+              Ball spielen
+            </button>
+
+            <button
+              class="garten-button"
+              onclick="gartenAktion('pool')"
+            >
+              <span>💦</span>
+              Planschen
+            </button>
+
+            <button
+              class="garten-button"
+              onclick="gartenAktion('training')"
+            >
+              <span>🏆</span>
+              Trainieren
+            </button>
+
+            <button
+              class="garten-button"
+              onclick="gartenAktion('kuscheln')"
+            >
+              <span>🧺</span>
+              Auf der Decke kuscheln
+            </button>
+
+          </div>
+
+        </div>
+
+      </main>
+
+
+      <!-- PARK -->
+
+      <main id="parkAnsicht" class="spielansicht">
+
+        <div class="park">
+
+          <h2 class="bereich-ueberschrift">
+            Park
+          </h2>
+
+          <div class="park-kulisse">
+            🌳 🛝 🌳
+          </div>
+
+          <div class="park-figuren">
+            👧🏻 🐶
+          </div>
+
+          <div class="park-aufgabe">
+
+            <h3>
+              Toms Blumen-Aufgabe
+            </h3>
+
+            <p>
+              Finde alle sechs Blumen im Park.
+              Für jede Blume bekommst du 3 Münzen.
+            </p>
+
+            <strong id="blumenFortschritt">
+              Gefunden: 0 von 6
+            </strong>
+
+          </div>
+
+          <div id="blumenfeld" class="blumenfeld">
+
+            <button class="blume" onclick="blumeFinden(this, 0)">
+              🌷
+            </button>
+
+            <button class="blume" onclick="blumeFinden(this, 1)">
+              🌼
+            </button>
+
+            <button class="blume" onclick="blumeFinden(this, 2)">
+              🌸
+            </button>
+
+            <button class="blume" onclick="blumeFinden(this, 3)">
+              🌻
+            </button>
+
+            <button class="blume" onclick="blumeFinden(this, 4)">
+              🌹
+            </button>
+
+            <button class="blume" onclick="blumeFinden(this, 5)">
+              🪻
+            </button>
+
+          </div>
+
+        </div>
+
+      </main>
+
+    </div>
+
+  </section>
+
+
+  <!-- KLEINE MELDUNG -->
+
+  <div id="meldung" class="meldung">
+    Hallo!
+  </div>
+
 
   <script>
-    function spielStarten() {
-      document.getElementById("startseite").classList.remove("aktiv");
-      document.getElementById("spielwelt").classList.add("aktiv");
+    const startSpielstand = {
+      muenzen: 100,
+      sterne: 0,
+
+      beduerfnisse: {
+        hunger: 75,
+        spass: 70,
+        liebe: 80,
+        energie: 65
+      },
+
+      gekauft: [],
+
+      aufgestellt: [],
+
+      blumen: [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+
+      tagesgeschenkDatum: ""
+    };
+
+
+    const produkte = [
+      {
+        id: "sofa",
+        name: "Gemütliches Sofa",
+        icon: "🛋️",
+        preis: 40
+      },
+
+      {
+        id: "teppich",
+        name: "Rosa Teppich",
+        icon: "🟪",
+        preis: 25
+      },
+
+      {
+        id: "lampe",
+        name: "Stehlampe",
+        icon: "💡",
+        preis: 20
+      },
+
+      {
+        id: "pflanze",
+        name: "Zimmerpflanze",
+        icon: "🪴",
+        preis: 18
+      },
+
+      {
+        id: "hundebett",
+        name: "Pollys Hundebett",
+        icon: "🛏️",
+        preis: 35
+      },
+
+      {
+        id: "ball",
+        name: "Neuer Spielball",
+        icon: "🎾",
+        preis: 12
+      },
+
+      {
+        id: "leckerli",
+        name: "Leckerli-Tüte",
+        icon: "🦴",
+        preis: 10
+      },
+
+      {
+        id: "halsband",
+        name: "Lila Halsband",
+        icon: "💜",
+        preis: 28
+      }
+    ];
+
+
+    let spielstand = ladenOderNeu();
+
+
+    let aktuelleAnsicht = "weltAnsicht";
+
+
+    let meldungsZeitgeber;
+
+
+    function ladenOderNeu() {
+      try {
+        const gespeichert =
+          localStorage.getItem("emiliaPollySpielstand");
+
+        if (!gespeichert) {
+          return JSON.parse(
+            JSON.stringify(startSpielstand)
+          );
+        }
+
+        const daten = JSON.parse(gespeichert);
+
+        return {
+          ...JSON.parse(
+            JSON.stringify(startSpielstand)
+          ),
+
+          ...daten,
+
+          beduerfnisse: {
+            ...startSpielstand.beduerfnisse,
+            ...(daten.beduerfnisse || {})
+          },
+
+          gekauft:
+            Array.isArray(daten.gekauft)
+              ? daten.gekauft
+              : [],
+
+          aufgestellt:
+            Array.isArray(daten.aufgestellt)
+              ? daten.aufgestellt
+              : [],
+
+          blumen:
+            Array.isArray(daten.blumen)
+              ? daten.blumen
+              : [...startSpielstand.blumen]
+        };
+      } catch (fehler) {
+        return JSON.parse(
+          JSON.stringify(startSpielstand)
+        );
+      }
     }
 
-    function ortAnzeigen(ort) {
-      const texte = {
-        haus: "🏡 Das Traumhaus ist noch leer. Bald kannst du hier Möbel kaufen und alles einrichten.",
-        garten: "🌳 Im Garten können Emilia und Polly später spielen, trainieren und planschen.",
-        hundeladen: "🐾 Im Hundeladen gibt es bald Betten, Näpfe, Spielzeug und Halsbänder für Polly.",
-        park: "🛝 Im Park könnt ihr später spazieren gehen, Aufgaben lösen und Münzen verdienen."
+
+    function speichern() {
+      localStorage.setItem(
+        "emiliaPollySpielstand",
+        JSON.stringify(spielstand)
+      );
+    }
+
+
+    function spielStarten() {
+      document
+        .getElementById("startseite")
+        .classList.remove("aktiv");
+
+      document
+        .getElementById("hauptspiel")
+        .classList.add("aktiv");
+
+      aktualisieren();
+    }
+
+
+    function ansichtOeffnen(ansichtId, titel) {
+      document
+        .querySelectorAll(".spielansicht")
+        .forEach((element) => {
+          element.classList.remove("aktiv");
+        });
+
+      const neueAnsicht =
+        document.getElementById(ansichtId);
+
+      if (!neueAnsicht) {
+        return;
+      }
+
+      neueAnsicht.classList.add("aktiv");
+
+      aktuelleAnsicht = ansichtId;
+
+      document.getElementById("seitentitel").textContent =
+        titel;
+
+      document
+        .getElementById("zurueckButton")
+        .classList.add("sichtbar");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+      aktualisieren();
+    }
+
+
+    function zurWelt() {
+      if (aktuelleAnsicht === "wohnzimmerAnsicht") {
+        ansichtOeffnen(
+          "hausAnsicht",
+          "Traumhaus"
+        );
+
+        return;
+      }
+
+      document
+        .querySelectorAll(".spielansicht")
+        .forEach((element) => {
+          element.classList.remove("aktiv");
+        });
+
+      document
+        .getElementById("weltAnsicht")
+        .classList.add("aktiv");
+
+      aktuelleAnsicht = "weltAnsicht";
+
+      document.getElementById("seitentitel").textContent =
+        "Polly-Welt";
+
+      document
+        .getElementById("zurueckButton")
+        .classList.remove("sichtbar");
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+      aktualisieren();
+    }
+
+
+    function aktualisieren() {
+      document.getElementById("muenzenAnzeige").textContent =
+        spielstand.muenzen;
+
+      document.getElementById("sterneAnzeige").textContent =
+        spielstand.sterne;
+
+      beduerfnisseAktualisieren();
+
+      produktListeErstellen();
+
+      inventarErstellen();
+
+      wohnzimmerAktualisieren();
+
+      blumenAktualisieren();
+
+      tagesgeschenkAktualisieren();
+
+      speichern();
+    }
+
+
+    function wertBegrenzen(wert) {
+      return Math.max(
+        0,
+        Math.min(100, wert)
+      );
+    }
+
+
+    function beduerfnisseAktualisieren() {
+      const werte = spielstand.beduerfnisse;
+
+      document.getElementById("hungerWert").textContent =
+        werte.hunger;
+
+      document.getElementById("spassWert").textContent =
+        werte.spass;
+
+      document.getElementById("liebeWert").textContent =
+        werte.liebe;
+
+      document.getElementById("energieWert").textContent =
+        werte.energie;
+
+      document.getElementById("hungerBalken").style.width =
+        werte.hunger + "%";
+
+      document.getElementById("spassBalken").style.width =
+        werte.spass + "%";
+
+      document.getElementById("liebeBalken").style.width =
+        werte.liebe + "%";
+
+      document.getElementById("energieBalken").style.width =
+        werte.energie + "%";
+    }
+
+
+    function pollyAktion(aktion) {
+      const werte = spielstand.beduerfnisse;
+
+      let spruch = "";
+      let belohnung = 0;
+
+      if (aktion === "fuettern") {
+        werte.hunger =
+          wertBegrenzen(werte.hunger + 24);
+
+        werte.energie =
+          wertBegrenzen(werte.energie + 4);
+
+        spruch =
+          "Mmmh! Polly hat ihr Futter aufgefuttert. 🍖";
+      }
+
+      if (aktion === "spielen") {
+        werte.spass =
+          wertBegrenzen(werte.spass + 22);
+
+        werte.liebe =
+          wertBegrenzen(werte.liebe + 5);
+
+        werte.energie =
+          wertBegrenzen(werte.energie - 8);
+
+        spruch =
+          "Polly flitzt glücklich hinter dem Ball her! 🎾";
+
+        belohnung = 2;
+      }
+
+      if (aktion === "streicheln") {
+        werte.liebe =
+          wertBegrenzen(werte.liebe + 20);
+
+        werte.spass =
+          wertBegrenzen(werte.spass + 4);
+
+        spruch =
+          "Polly kuschelt sich ganz nah an Emilia. 💜";
+      }
+
+      if (aktion === "schlafen") {
+        werte.energie =
+          wertBegrenzen(werte.energie + 27);
+
+        werte.hunger =
+          wertBegrenzen(werte.hunger - 5);
+
+        spruch =
+          "Polly macht ein gemütliches Nickerchen. 🌙";
+      }
+
+      if (belohnung > 0) {
+        spielstand.muenzen += belohnung;
+
+        spruch +=
+          " +" + belohnung + " Münzen!";
+      }
+
+      document.getElementById("pollySpruch").textContent =
+        spruch;
+
+      aktualisieren();
+    }
+
+
+    function produktListeErstellen() {
+      const liste =
+        document.getElementById("produktListe");
+
+      liste.innerHTML = "";
+
+      produkte.forEach((produkt) => {
+        const gekauft =
+          spielstand.gekauft.includes(produkt.id);
+
+        const produktElement =
+          document.createElement("div");
+
+        produktElement.className = "produkt";
+
+        produktElement.innerHTML = `
+          <div>
+            <div class="produkt-icon">
+              ${produkt.icon}
+            </div>
+
+            <div class="produkt-name">
+              ${produkt.name}
+            </div>
+
+            <div class="produkt-preis">
+              🪙 ${produkt.preis}
+            </div>
+          </div>
+
+          <button
+            class="kaufen-button"
+            ${gekauft ? "disabled" : ""}
+            onclick="produktKaufen('${produkt.id}')"
+          >
+            ${gekauft ? "Gekauft ✓" : "Kaufen"}
+          </button>
+        `;
+
+        liste.appendChild(produktElement);
+      });
+    }
+
+
+    function produktKaufen(produktId) {
+      const produkt =
+        produkte.find((eintrag) => {
+          return eintrag.id === produktId;
+        });
+
+      if (!produkt) {
+        return;
+      }
+
+      if (spielstand.gekauft.includes(produkt.id)) {
+        meldungZeigen(
+          "Diesen Gegenstand besitzt du schon."
+        );
+
+        return;
+      }
+
+      if (spielstand.muenzen < produkt.preis) {
+        meldungZeigen(
+          "Du hast noch nicht genug Münzen. 🪙"
+        );
+
+        return;
+      }
+
+      spielstand.muenzen -= produkt.preis;
+
+      spielstand.gekauft.push(produkt.id);
+
+      meldungZeigen(
+        produkt.icon +
+        " " +
+        produkt.name +
+        " wurde gekauft!"
+      );
+
+      aktualisieren();
+    }
+
+
+    function inventarErstellen() {
+      const liste =
+        document.getElementById("inventarListe");
+
+      liste.innerHTML = "";
+
+      const moebelIds = [
+        "sofa",
+        "teppich",
+        "lampe",
+        "pflanze",
+        "hundebett"
+      ];
+
+      const gekaufteMoebel =
+        produkte.filter((produkt) => {
+          return (
+            moebelIds.includes(produkt.id) &&
+            spielstand.gekauft.includes(produkt.id)
+          );
+        });
+
+      if (gekaufteMoebel.length === 0) {
+        liste.innerHTML = `
+          <div
+            style="
+              grid-column: 1 / -1;
+              padding: 13px;
+              text-align: center;
+              background: #f5eff7;
+              border-radius: 17px;
+            "
+          >
+            Noch keine Möbel gekauft.
+            Besuche zuerst den Hundeladen. 🐾
+          </div>
+        `;
+
+        return;
+      }
+
+      gekaufteMoebel.forEach((produkt) => {
+        const aufgestellt =
+          spielstand.aufgestellt.includes(produkt.id);
+
+        const button =
+          document.createElement("button");
+
+        button.className =
+          "inventar-button" +
+          (aufgestellt ? " bereits" : "");
+
+        button.innerHTML = `
+          <span>${produkt.icon}</span>
+          ${
+            aufgestellt
+              ? "Entfernen"
+              : "Aufstellen"
+          }
+        `;
+
+        button.onclick = () => {
+          moebelUmschalten(produkt.id);
+        };
+
+        liste.appendChild(button);
+      });
+    }
+
+
+    function moebelUmschalten(produktId) {
+      const index =
+        spielstand.aufgestellt.indexOf(produktId);
+
+      if (index >= 0) {
+        spielstand.aufgestellt.splice(index, 1);
+
+        meldungZeigen(
+          "Das Möbelstück wurde ins Inventar gestellt."
+        );
+      } else {
+        spielstand.aufgestellt.push(produktId);
+
+        meldungZeigen(
+          "Das Möbelstück steht jetzt im Wohnzimmer! 🏡"
+        );
+      }
+
+      aktualisieren();
+    }
+
+
+    function wohnzimmerAktualisieren() {
+      const zuordnung = {
+        sofa: {
+          platz: "platz-sofa",
+          icon: "🛋️"
+        },
+
+        teppich: {
+          platz: "platz-teppich",
+          icon: "🟪"
+        },
+
+        lampe: {
+          platz: "platz-lampe",
+          icon: "💡"
+        },
+
+        pflanze: {
+          platz: "platz-pflanze",
+          icon: "🪴"
+        },
+
+        hundebett: {
+          platz: "platz-hundebett",
+          icon: "🛏️"
+        }
       };
 
-      document.getElementById("infotext").innerHTML = texte[ort];
-      document.getElementById("infofenster").classList.add("aktiv");
+      Object.entries(zuordnung).forEach(
+        ([produktId, daten]) => {
+          const platz =
+            document.getElementById(daten.platz);
+
+          const steht =
+            spielstand.aufgestellt.includes(produktId);
+
+          platz.textContent =
+            steht ? daten.icon : "+";
+
+          platz.classList.toggle(
+            "gefuellt",
+            steht
+          );
+        }
+      );
     }
 
-    function fensterSchliessen() {
-      document.getElementById("infofenster").classList.remove("aktiv");
+
+    function gartenAktion(aktion) {
+      let text = "";
+      let muenzen = 0;
+
+      if (aktion === "ball") {
+        spielstand.beduerfnisse.spass =
+          wertBegrenzen(
+            spielstand.beduerfnisse.spass + 14
+          );
+
+        spielstand.beduerfnisse.energie =
+          wertBegrenzen(
+            spielstand.beduerfnisse.energie - 5
+          );
+
+        text =
+          "🎾 Polly jagt begeistert dem Ball hinterher!";
+
+        muenzen = 2;
+      }
+
+      if (aktion === "pool") {
+        spielstand.beduerfnisse.spass =
+          wertBegrenzen(
+            spielstand.beduerfnisse.spass + 12
+          );
+
+        text =
+          "💦 Polly planscht mit Emilia im Hundebecken!";
+
+        muenzen = 2;
+      }
+
+      if (aktion === "training") {
+        spielstand.beduerfnisse.spass =
+          wertBegrenzen(
+            spielstand.beduerfnisse.spass + 8
+          );
+
+        spielstand.beduerfnisse.energie =
+          wertBegrenzen(
+            spielstand.beduerfnisse.energie - 7
+          );
+
+        spielstand.sterne += 1;
+
+        text =
+          "🏆 Polly hat das Training geschafft und erhält einen Stern!";
+
+        muenzen = 4;
+      }
+
+      if (aktion === "kuscheln") {
+        spielstand.beduerfnisse.liebe =
+          wertBegrenzen(
+            spielstand.beduerfnisse.liebe + 15
+          );
+
+        spielstand.beduerfnisse.energie =
+          wertBegrenzen(
+            spielstand.beduerfnisse.energie + 5
+          );
+
+        text =
+          "🧺 Emilia und Polly kuscheln gemütlich auf der Decke.";
+      }
+
+      spielstand.muenzen += muenzen;
+
+      if (muenzen > 0) {
+        text +=
+          " +" + muenzen + " Münzen!";
+      }
+
+      meldungZeigen(text);
+
+      aktualisieren();
     }
+
+
+    function blumeFinden(button, index) {
+      if (spielstand.blumen[index]) {
+        meldungZeigen(
+          "Diese Blume hast du schon gefunden. 🌸"
+        );
+
+        return;
+      }
+
+      spielstand.blumen[index] = true;
+
+      spielstand.muenzen += 3;
+
+      const anzahl =
+        spielstand.blumen.filter(Boolean).length;
+
+      if (anzahl === 6) {
+        spielstand.sterne += 1;
+
+        meldungZeigen(
+          "🌸 Alle Blumen gefunden! +18 Münzen und 1 Stern!"
+        );
+      } else {
+        meldungZeigen(
+          "Blume gefunden! +3 Münzen 🌷"
+        );
+      }
+
+      aktualisieren();
+    }
+
+
+    function blumenAktualisieren() {
+      const buttons =
+        document.querySelectorAll(".blume");
+
+      let anzahl = 0;
+
+      spielstand.blumen.forEach(
+        (gefunden, index) => {
+          if (gefunden) {
+            anzahl += 1;
+
+            if (buttons[index]) {
+              buttons[index].classList.add(
+                "gefunden"
+              );
+            }
+          } else if (buttons[index]) {
+            buttons[index].classList.remove(
+              "gefunden"
+            );
+          }
+        }
+      );
+
+      document.getElementById(
+        "blumenFortschritt"
+      ).textContent =
+        "Gefunden: " + anzahl + " von 6";
+    }
+
+
+    function heutigesDatum() {
+      const heute = new Date();
+
+      return [
+        heute.getFullYear(),
+        String(heute.getMonth() + 1).padStart(2, "0"),
+        String(heute.getDate()).padStart(2, "0")
+      ].join("-");
+    }
+
+
+    function tagesgeschenkHolen() {
+      const heute = heutigesDatum();
+
+      if (spielstand.tagesgeschenkDatum === heute) {
+        meldungZeigen(
+          "Dein heutiges Geschenk hast du schon geöffnet. 🎁"
+        );
+
+        return;
+      }
+
+      spielstand.tagesgeschenkDatum = heute;
+
+      spielstand.muenzen += 25;
+
+      meldungZeigen(
+        "🎁 Du bekommst 25 Münzen!"
+      );
+
+      aktualisieren();
+    }
+
+
+    function tagesgeschenkAktualisieren() {
+      const heute = heutigesDatum();
+
+      const schonGeholt =
+        spielstand.tagesgeschenkDatum === heute;
+
+      const button =
+        document.getElementById("geschenkButton");
+
+      const text =
+        document.getElementById("geschenkText");
+
+      button.disabled = schonGeholt;
+
+      button.textContent =
+        schonGeholt
+          ? "Heute schon geöffnet ✓"
+          : "Geschenk öffnen";
+
+      text.textContent =
+        schonGeholt
+          ? "Morgen wartet ein neues Geschenk auf dich."
+          : "Hole dir heute 25 Münzen!";
+    }
+
+
+    function meldungZeigen(text) {
+      const meldung =
+        document.getElementById("meldung");
+
+      meldung.textContent = text;
+
+      meldung.classList.add("sichtbar");
+
+      clearTimeout(meldungsZeitgeber);
+
+      meldungsZeitgeber = setTimeout(() => {
+        meldung.classList.remove("sichtbar");
+      }, 2700);
+    }
+
+
+    function spielZuruecksetzen() {
+      const wirklich =
+        confirm(
+          "Möchtest du wirklich alle Münzen, Möbel und Fortschritte zurücksetzen?"
+        );
+
+      if (!wirklich) {
+        return;
+      }
+
+      localStorage.removeItem(
+        "emiliaPollySpielstand"
+      );
+
+      spielstand = JSON.parse(
+        JSON.stringify(startSpielstand)
+      );
+
+      meldungZeigen(
+        "Der Spielstand wurde zurückgesetzt."
+      );
+
+      aktualisieren();
+    }
+
+
+    aktualisieren();
   </script>
 
 </body>
