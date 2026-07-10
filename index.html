@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Emilia & Polly – Unser Traumhaus</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(#ffd8f4, #dcd2ff);
+      color: #5c3d69;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .seite {
+      display: none;
+      min-height: 100vh;
+      padding: 24px 18px;
+    }
+
+    .seite.aktiv {
+      display: block;
+    }
+
+    #startseite {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    #startseite.aktiv {
+      display: flex;
+    }
+
+    .startkarte {
+      width: 100%;
+      max-width: 430px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 34px 22px;
+      border-radius: 30px;
+      box-shadow: 0 14px 35px rgba(111, 65, 130, 0.22);
+      border: 4px solid white;
+    }
+
+    .logo {
+      font-size: 76px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 34px;
+      color: #9a4ec0;
+    }
+
+    .titel-klein {
+      font-size: 22px;
+      font-weight: bold;
+      color: #e16aa5;
+      margin-top: 5px;
+    }
+
+    .beschreibung {
+      line-height: 1.5;
+      font-size: 17px;
+      margin: 22px 0;
+    }
+
+    .hauptbutton {
+      border: none;
+      background: linear-gradient(135deg, #b75de0, #ec6baa);
+      color: white;
+      font-size: 21px;
+      font-weight: bold;
+      padding: 16px 34px;
+      border-radius: 999px;
+      box-shadow: 0 8px 18px rgba(183, 93, 224, 0.3);
+    }
+
+    .hauptbutton:active {
+      transform: scale(0.97);
+    }
+
+    .kopfzeile {
+      max-width: 600px;
+      margin: 0 auto 20px;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 22px;
+      padding: 15px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 20px rgba(111, 65, 130, 0.16);
+    }
+
+    .kopfzeile h2 {
+      margin: 0;
+      font-size: 22px;
+      color: #9149b3;
+    }
+
+    .waehrung {
+      font-weight: bold;
+      font-size: 17px;
+    }
+
+    .welt {
+      max-width: 600px;
+      margin: 0 auto;
+      background: linear-gradient(#bdeaff 0 35%, #a9e58f 35% 100%);
+      min-height: 650px;
+      border-radius: 30px;
+      padding: 22px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 35px rgba(73, 102, 76, 0.25);
+      border: 5px solid white;
+    }
+
+    .wolken {
+      text-align: center;
+      font-size: 44px;
+      letter-spacing: 25px;
+      margin-bottom: 12px;
+    }
+
+    .figur {
+      text-align: center;
+      font-size: 60px;
+      margin-bottom: 12px;
+    }
+
+    .willkommen {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 18px;
+      padding: 11px;
+      margin-bottom: 22px;
+      font-weight: bold;
+    }
+
+    .orte {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+    }
+
+    .ort {
+      border: none;
+      min-height: 125px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 7px 15px rgba(75, 102, 74, 0.18);
+      color: #5c3d69;
+      font-size: 17px;
+      font-weight: bold;
+      padding: 12px;
+    }
+
+    .ort:active {
+      transform: scale(0.97);
+    }
+
+    .ort-emoji {
+      display: block;
+      font-size: 48px;
+      margin-bottom: 8px;
+    }
+
+    .infofenster {
+      display: none;
+      max-width: 600px;
+      margin: 18px auto 0;
+      background: white;
+      border-radius: 22px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(111, 65, 130, 0.16);
+    }
+
+    .infofenster.aktiv {
+      display: block;
+    }
+
+    .kleiner-button {
+      margin-top: 12px;
+      border: none;
+      background: #a65bc6;
+      color: white;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-weight: bold;
+    }
+
+    @media (max-width: 420px) {
+      h1 {
+        font-size: 30px;
+      }
+
+      .welt {
+        min-height: 610px;
+      }
+
+      .ort {
+        min-height: 115px;
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <section id="startseite" class="seite aktiv">
+    <div class="startkarte">
+
+      <div class="logo">👧🏻 🐶 🏡</div>
+
+      <h1>Emilia & Polly</h1>
+
+      <div class="titel-klein">
+        Unser Traumhaus
+      </div>
+
+      <p class="beschreibung">
+        Baue euer Zuhause, kümmere dich um Polly
+        und erlebt zusammen gemütliche Abenteuer.
+      </p>
+
+      <button class="hauptbutton" onclick="spielStarten()">
+        ▶ Spielen
+      </button>
+
+    </div>
+  </section>
+
+  <section id="spielwelt" class="seite">
+
+    <div class="kopfzeile">
+      <h2>Polly-Welt</h2>
+
+      <div class="waehrung">
+        ⭐ 0 &nbsp; 🪙 100
+      </div>
+    </div>
+
+    <div class="welt">
+
+      <div class="wolken">☁️ ☁️</div>
+
+      <div class="figur">
+        👧🏻 🐶
+      </div>
+
+      <div class="willkommen">
+        Willkommen in eurer neuen Spielwelt!
+      </div>
+
+      <div class="orte">
+
+        <button class="ort" onclick="ortAnzeigen('haus')">
+          <span class="ort-emoji">🏡</span>
+          Traumhaus
+        </button>
+
+        <button class="ort" onclick="ortAnzeigen('garten')">
+          <span class="ort-emoji">🌳</span>
+          Garten
+        </button>
+
+        <button class="ort" onclick="ortAnzeigen('hundeladen')">
+          <span class="ort-emoji">🐾</span>
+          Hundeladen
+        </button>
+
+        <button class="ort" onclick="ortAnzeigen('park')">
+          <span class="ort-emoji">🛝</span>
+          Park
+        </button>
+
+      </div>
+
+    </div>
+
+    <div id="infofenster" class="infofenster">
+      <div id="infotext"></div>
+
+      <button class="kleiner-button" onclick="fensterSchliessen()">
+        Schließen
+      </button>
+    </div>
+
+  </section>
+
+  <script>
+    function spielStarten() {
+      document.getElementById("startseite").classList.remove("aktiv");
+      document.getElementById("spielwelt").classList.add("aktiv");
+    }
+
+    function ortAnzeigen(ort) {
+      const texte = {
+        haus: "🏡 Das Traumhaus ist noch leer. Bald kannst du hier Möbel kaufen und alles einrichten.",
+        garten: "🌳 Im Garten können Emilia und Polly später spielen, trainieren und planschen.",
+        hundeladen: "🐾 Im Hundeladen gibt es bald Betten, Näpfe, Spielzeug und Halsbänder für Polly.",
+        park: "🛝 Im Park könnt ihr später spazieren gehen, Aufgaben lösen und Münzen verdienen."
+      };
+
+      document.getElementById("infotext").innerHTML = texte[ort];
+      document.getElementById("infofenster").classList.add("aktiv");
+    }
+
+    function fensterSchliessen() {
+      document.getElementById("infofenster").classList.remove("aktiv");
+    }
+  </script>
+
+</body>
+</html>
